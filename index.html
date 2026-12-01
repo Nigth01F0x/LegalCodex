@@ -1,515 +1,524 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0d1b2a" />
-  <title>За гранью продаж — Архитектура и построение отделов продаж</title>
-  <meta name="description" content="Построение системы управления продажами под ключ за 4–12 недель. Аудит, оргструктура, планирование, отчетность, CRM. Консультант Андрей Сахаров." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LegalCodex — Цифровая экосистема проверенных юристов и адвокатов РФ</title>
+  <meta name="description" content="LegalCodex — российская LegalTech-платформа: независимая проверка профилей юристов (Legal ID) и прозрачный подбор специалистов по подтверждённому опыту (Legal Match).">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- Скрытый input для быстрой замены фото-запайки в браузере -->
-  <input type="file" id="photoInput" accept="image/*" hidden />
 
-  <!-- ================= EDGE-TO-EDGE ШАПКА НА ВЕСЬ ЭКРАН ================= -->
-  <header class="site-header" id="top">
-    <div class="header-full">
-      <a href="#top" class="brand">
-        <span class="brand-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-            <path d="M3 3v18h18" />
-            <path d="m19 9-5 5-4-4-3 3" />
-          </svg>
-        </span>
-        <span class="brand-text">
-          <strong>ЗА ГРАНЬЮ ПРОДАЖ</strong>
-          <small>Системы управления продажами</small>
-        </span>
+  <!-- ======================================================================
+       1. MINIMALIST HEADER (Becomes Transparent on Scroll Down)
+       ====================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand-link" aria-label="LegalCodex — На главную">
+        <img src="assets/logo.svg" alt="Логотип LegalCodex" class="brand-logo-img">
+        <span class="brand-name">Legal<span>Codex</span></span>
       </a>
 
-      <nav class="desktop-nav" aria-label="Навигация">
-        <a href="#about">О системе</a>
-        <a href="#advantages">Преимущества</a>
-        <a href="#programs">Тарифы</a>
-        <a href="#expert">Консультант</a>
-        <a href="#contacts">Контакты</a>
+      <nav class="header-nav" aria-label="Основная навигация">
+        <a href="#match">Подбор</a>
+        <a href="#experts">Эксперты</a>
+        <a href="#practices">Практики</a>
+        <a href="#how-it-works">Как работает</a>
+        <a href="#security">Безопасность</a>
       </nav>
 
       <div class="header-actions">
-        <a href="tel:+79000000000" class="header-phone">+7 (900) 000-00-00</a>
-        <a href="#webinar" class="btn btn-accent btn-header">Записаться на вебинар</a>
-        <button type="button" class="burger-btn" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false">
-          <span></span>
-          <span></span>
+        <span class="region-pill">РФ · Пилот</span>
+        <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Переключить светлую и тёмную тему" title="Светлая / Тёмная тема">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button type="button" class="btn btn-ghost-light" data-open-modal="lawyer">Для юристов</button>
+        <a href="#match" class="btn btn-gold">Найти специалиста</a>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Меню">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Мобильное полноэкранное меню -->
-  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
-    <div class="mobile-drawer-inner">
-      <nav class="mobile-nav">
-        <a href="#about" class="m-link"><span>01</span> О системе</a>
-        <a href="#advantages" class="m-link"><span>02</span> Преимущества</a>
-        <a href="#programs" class="m-link"><span>03</span> Программы и цены</a>
-        <a href="#expert" class="m-link"><span>04</span> Андрей Сахаров</a>
-        <a href="#contacts" class="m-link"><span>05</span> Контакты</a>
-      </nav>
-      <div class="mobile-drawer-footer">
-        <a href="tel:+79000000000" class="mobile-phone">+7 (900) 000-00-00</a>
-        <a href="#webinar" class="btn btn-accent btn-full m-cta">Записаться на вебинар</a>
+  <!-- ======================================================================
+       2. HERO SECTION — 88% FIRST SCREEN FULL-BLEED EDITORIAL SLIDER
+       ====================================================================== -->
+  <main id="top">
+    <section class="hero-section" id="heroSection" aria-label="Главный слайдер LegalCodex">
+      <div class="hero-slider">
+
+        <!-- SLIDE 1: Central Moscow Office -->
+        <article class="hero-slide is-active" data-slide="0">
+          <img src="assets/hero-moscow-office.jpg" alt="Центральный офис LegalCodex в Москве" class="hero-slide-bg">
+          <div class="hero-scrim"></div>
+          <div class="container hero-content-wrap">
+            <div class="hero-eyebrow">Центральный офис · Москва-Сити</div>
+            <h1 class="hero-title">Правовая экосистема нового стандарта доверия</h1>
+            <p class="hero-subtitle">
+              LegalCodex объединяет проверенных юристов, адвокатов и клиентов по всей России.
+              Независимая верификация Legal ID и прозрачный подбор по реальной судебной практике без скрытой рекламы.
+            </p>
+          </div>
+        </article>
+
+        <!-- SLIDE 2: Company Lawyers & Verified Team -->
+        <article class="hero-slide" data-slide="1">
+          <img src="assets/hero-lawyers-team.jpg" alt="Юристы и адвокаты платформы LegalCodex" class="hero-slide-bg">
+          <div class="hero-scrim"></div>
+          <div class="container hero-content-wrap">
+            <div class="hero-eyebrow">Юристы и адвокаты Legal ID</div>
+            <h1 class="hero-title">Выбирайте юриста по подтверждённым кейсам, а не по рекламе</h1>
+            <p class="hero-subtitle">
+              Каждый специалист проходит ручную проверку личности, диплома, статуса адвоката в официальных реестрах и практического опыта по гражданским и семейным спорам.
+            </p>
+          </div>
+        </article>
+
+        <!-- SLIDE 3: Jurisprudence, Precision & Law -->
+        <article class="hero-slide" data-slide="2">
+          <img src="assets/hero-legal-codex.jpg" alt="Юриспруденция, кодексы и точность права" class="hero-slide-bg">
+          <div class="hero-scrim"></div>
+          <div class="container hero-content-wrap">
+            <div class="hero-eyebrow">Юридическая точность и 152-ФЗ</div>
+            <h1 class="hero-title">Прозрачный алгоритм подбора и защита конфиденциальности</h1>
+            <p class="hero-subtitle">
+              Математически понятный рейтинг соответствия делу от 0 до 100 баллов. Все серверы и базы данных локализованы в Российской Федерации в строгом соответствии с законом.
+            </p>
+          </div>
+        </article>
+
       </div>
-    </div>
-  </div>
 
-  <main>
-    <!-- ================= 1. HERO НА ВЕСЬ ЭКРАН (100% VIEWPORT) ================= -->
-    <section class="hero-full">
-      <div class="hero-ambient" aria-hidden="true"></div>
+      <!-- Bottom Slider Navigation -->
+      <div class="hero-controls-bar">
+        <div class="container hero-controls-inner">
+          <div class="slider-tabs" role="tablist" aria-label="Слайды">
+            <button type="button" class="slider-tab is-active" data-target="0" role="tab" aria-selected="true">
+              <div class="slider-tab-track"><div class="slider-tab-fill"></div></div>
+              <span class="slider-tab-num">01</span>
+              <span class="slider-tab-label">Центральный офис в Москве</span>
+            </button>
+            <button type="button" class="slider-tab" data-target="1" role="tab" aria-selected="false">
+              <div class="slider-tab-track"><div class="slider-tab-fill"></div></div>
+              <span class="slider-tab-num">02</span>
+              <span class="slider-tab-label">Команда проверенных юристов</span>
+            </button>
+            <button type="button" class="slider-tab" data-target="2" role="tab" aria-selected="false">
+              <div class="slider-tab-track"><div class="slider-tab-fill"></div></div>
+              <span class="slider-tab-num">03</span>
+              <span class="slider-tab-label">Право, документы и 152-ФЗ</span>
+            </button>
+          </div>
 
-      <div class="hero-split">
-        <!-- Левая часть обложки -->
-        <div class="hero-left">
-          <div class="hero-top-content">
-            <div class="status-pill">
-              <span class="status-dot"></span>
-              <span>Внедрение системы продаж «под ключ» за 4–12 недель</span>
+          <div class="slider-arrows">
+            <button type="button" class="slider-arrow-btn" id="prevSlideBtn" aria-label="Предыдущий слайд">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+            <button type="button" class="slider-arrow-btn" id="nextSlideBtn" aria-label="Следующий слайд">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. TRUST METRICS STRIP (Advocium / Enterprise Standard)
+         ====================================================================== -->
+    <section class="metrics-strip" aria-label="Ключевые показатели платформы">
+      <div class="container metrics-grid">
+        <div class="metric-item">
+          <div class="metric-value">5 уровней</div>
+          <div class="metric-label">независимой проверки Legal ID: личность, диплом, реестр, стаж и практика</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-value">0 ₽</div>
+          <div class="metric-label">продажных мест в выдаче — рейтинг формируется только по опыту и релевантности</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-value">≤ 48 часов</div>
+          <div class="metric-label">средний срок ручной верификации документов специалиста модератором</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-value">152-ФЗ РФ</div>
+          <div class="metric-label">полная локализация инфраструктуры и защита данных на территории России</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. INTERACTIVE LEGAL MATCH SEARCH ENGINE (ТЗ №1 Section 7)
+         ====================================================================== -->
+    <section class="section section-subtle" id="match">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Модуль Legal Match</span>
+          <h2 class="section-title">Умный подбор юриста по параметрам вашей ситуации</h2>
+          <p class="section-desc">
+            Укажите категорию спора и регион — система автоматически рассчитает индекс соответствия от 0 до 100 баллов и покажет специалистов, уже решавших аналогичные задачи.
+          </p>
+        </div>
+
+        <div class="match-card">
+          <form id="legalMatchForm">
+            <div class="match-form-grid">
+              <div class="form-field">
+                <label for="categorySelect">Категория права</label>
+                <select id="categorySelect" class="form-control">
+                  <option value="all">Все направления MVP</option>
+                  <option value="family">Семейное право</option>
+                  <option value="civil">Гражданское право</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="subcategorySelect">Уточнённая специализация</label>
+                <select id="subcategorySelect" class="form-control">
+                  <option value="all">Любая подкатегория</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="regionSelect">Субъект РФ / Город</label>
+                <select id="regionSelect" class="form-control">
+                  <option value="all">Вся Россия</option>
+                  <option value="Москва">Москва и МО</option>
+                  <option value="Санкт-Петербург">Санкт-Петербург</option>
+                  <option value="Краснодарский край">Краснодарский край</option>
+                  <option value="Свердловская область">Екатеринбург</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="formatSelect">Формат консультации</label>
+                <select id="formatSelect" class="form-control">
+                  <option value="all">Очно или дистанционно</option>
+                  <option value="remote">Только дистанционно (вся РФ)</option>
+                  <option value="office">Очная встреча в офисе</option>
+                </select>
+              </div>
             </div>
 
-            <h1 class="hero-title">
-              Сокращаем разрыв между <span class="accent-grad">ожидаемой</span> и фактической прибылью
-            </h1>
+            <div class="match-bottom-row">
+              <div class="form-field">
+                <label for="problemInput">Краткое описание ситуации (необязательно для быстрого фильтра)</label>
+                <input
+                  type="text"
+                  id="problemInput"
+                  class="form-control"
+                  placeholder="Например: необходимо разделить квартиру, приобретённую в браке с ипотекой"
+                >
+              </div>
+              <button type="submit" class="btn btn-navy btn-lg">Подобрать специалистов</button>
+            </div>
 
-            <p class="hero-lead">
-              Компания <strong>«За гранью продаж»</strong> выстраивает управляемую архитектуру отдела продаж: аудит, оргструктура с ЦКП, планирование, ежедневные дашборды и порядок в CRM.
+            <div class="privacy-banner">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#AE883B" stroke-width="2" style="flex-shrink:0;margin-top:2px;">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+              <span>
+                <strong>Принцип минимизации ПДн:</strong> не указывайте в описании ФИО других участников, серии паспортов, адреса или сведения о детях. На этапе MVP документы дела не загружаются на сайт.
+              </span>
+            </div>
+
+            <div class="algorithm-legend" aria-label="Формула алгоритма подбора">
+              <span class="algo-pill"><strong>35%</strong> Соответствие делу</span>
+              <span class="algo-pill"><strong>30%</strong> Подтверждённый опыт</span>
+              <span class="algo-pill"><strong>20%</strong> Специализация</span>
+              <span class="algo-pill"><strong>10%</strong> Регион и формат</span>
+              <span class="algo-pill"><strong>5%</strong> Доступность</span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. VERIFIED LAWYERS SHOWCASE (Legal ID Public Cards — ТЗ №1 Section 6)
+         ====================================================================== -->
+    <section class="section" id="experts">
+      <div class="container">
+        <div class="section-header-row">
+          <div class="section-header">
+            <span class="section-kicker">Реестр Legal ID</span>
+            <h2 class="section-title">Проверенные специалисты платформы</h2>
+            <p class="section-desc" id="matchSummaryText">
+              Показаны верифицированные юристы и адвокаты пилотного реестра LegalCodex с подтверждёнными отметками проверки.
             </p>
+          </div>
+          <button type="button" class="btn btn-outline-navy" id="resetFilterBtn" style="display:none;">Сбросить фильтры</button>
+        </div>
 
-            <div class="hero-btns">
-              <a href="#webinar" class="btn btn-accent btn-xl">
-                <span>Записаться на вебинар</span>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                  <path d="M7 17L17 7M17 7H8M17 7V16"/>
+        <div class="lawyers-grid" id="lawyersGrid">
+          <!-- Rendered dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. PRACTICE AREAS (Veritas Editorial Grid — ТЗ №1 п. 4.2)
+         ====================================================================== -->
+    <section class="section section-subtle" id="practices">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Ключевые направления MVP</span>
+          <h2 class="section-title">Фокус на самых востребованных спорах граждан</h2>
+          <p class="section-desc">
+            На этапе закрытого пилота платформа сфокусирована на гражданском и семейном праве, обеспечивая высокую точность подбора и глубину проверки судебной практики.
+          </p>
+        </div>
+
+        <div class="practices-grid">
+          <article class="practice-panel">
+            <div class="practice-panel-head">
+              <div>
+                <h3>Гражданское право</h3>
+                <span class="practice-count">8 ключевых категорий споров</span>
+              </div>
+              <div class="practice-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
                 </svg>
-              </a>
-              <a href="#programs" class="btn btn-glass btn-xl">Смотреть программы</a>
+              </div>
             </div>
-          </div>
+            <ul class="practice-items">
+              <li>Договорные споры</li>
+              <li>Взыскание задолженности</li>
+              <li>Наследственные споры</li>
+              <li>Жилищные споры</li>
+              <li>Имущественные споры</li>
+              <li>Защита прав потребителей</li>
+              <li>Возмещение ущерба</li>
+              <li>Сделки с недвижимостью</li>
+            </ul>
+          </article>
 
-          <!-- Полноширинная шкала ключевых метрик по низу первого экрана -->
-          <div class="hero-metrics-bar">
-            <div class="hm-cell">
-              <span class="hm-num">≤ 12 нед.</span>
-              <span class="hm-txt">срок полного цикла внедрения</span>
-            </div>
-            <div class="hm-cell">
-              <span class="hm-num">2 недели</span>
-              <span class="hm-txt">шаг персонального трека развития</span>
-            </div>
-            <div class="hm-cell">
-              <span class="hm-num">100%</span>
-              <span class="hm-txt">аттестация каждого менеджера</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Правая часть обложки: Полноформатное фото директора + виджет дашборда прибыли -->
-        <div class="hero-right">
-          <div class="hero-visual-card">
-            <!-- ЗАПАЙКА ФОТО №1 (ОБЛОЖКА) -->
-            <div class="photo-box hero-photo-box">
-              <img
-                id="heroPhoto"
-                src="https://images.unsplash.com/photo-1556157382-97eda2d62296?auto=format&fit=crop&w=1600&q=85"
-                alt="Директор за подсчетом прибыли на дашборде"
-              />
-              <div class="photo-gradient"></div>
-              <button type="button" class="replace-photo-btn" data-target="heroPhoto">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
-                  <circle cx="12" cy="13" r="4"/>
+          <article class="practice-panel">
+            <div class="practice-panel-head">
+              <div>
+                <h3>Семейное право</h3>
+                <span class="practice-count">7 ключевых категорий споров</span>
+              </div>
+              <div class="practice-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <path d="M9 12l2 2 4-4"></path>
                 </svg>
-                <span>Ваше фото (запайка)</span>
-              </button>
-            </div>
-
-            <!-- Виджет дашборда (на ПК поверх нижней части, на смартфоне — отдельным четким блоком без перекрытия лица) -->
-            <div class="hud-dashboard">
-              <div class="hud-head">
-                <div>
-                  <span class="hud-caption">Контроль прибыли на дашборде</span>
-                  <strong class="hud-revenue">14 850 000 ₽</strong>
-                </div>
-                <span class="hud-growth">+106% план/факт</span>
-              </div>
-              <div class="hud-bars">
-                <div class="hud-metric">
-                  <span>Лиды (MQL → SQL)</span>
-                  <b>68.4%</b>
-                </div>
-                <div class="hud-metric">
-                  <span>Конверсия в сделку</span>
-                  <b>34.2%</b>
-                </div>
-                <div class="hud-metric">
-                  <span>Сводный отчет ОП</span>
-                  <b>24/7 Live</b>
-                </div>
               </div>
             </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= 2. О СИСТЕМЕ И КОМПАНИИ (FULL-WIDTH ARCHITECTURAL GRID) ================= -->
-    <section class="full-section section-surface" id="about">
-      <div class="edge-wrap">
-        <div class="split-intro">
-          <div class="split-intro-left">
-            <span class="sec-index">01 / О компании и системе</span>
-            <h2 class="sec-heading">Управляемая структура, готовая к любому масштабированию</h2>
-          </div>
-          <div class="split-intro-right">
-            <p class="sec-lead">
-              Мы проводим аудит процессов отдела продаж, подбираем точный набор инструментов и внедряем систему «под ключ». Трансформируем работу с задачами, координации, переговоры, CRM и отчетность — снижая издержки и кратно повышая управляемость бизнеса.
-            </p>
-          </div>
-        </div>
-
-        <!-- 4 столпа на всю ширину экрана -->
-        <div class="pillars-full-grid">
-          <article class="pillar-panel">
-            <div class="pp-top">
-              <span class="pp-num">01</span>
-              <span class="pp-tag">Структура и роли</span>
-            </div>
-            <h3>Система и ЦКП</h3>
-            <p>Прозрачная оргструктура с фиксацией ролей, функций и ценного конечного продукта (ЦКП) каждого сотрудника отдела.</p>
-          </article>
-
-          <article class="pillar-panel">
-            <div class="pp-top">
-              <span class="pp-num">02</span>
-              <span class="pp-tag">Ритм управления</span>
-            </div>
-            <h3>Регулярные координации</h3>
-            <p>Декомпозиция планов на месяц и неделю. Выявление и коррекция отклонений до того, как месяц закроется в минус.</p>
-          </article>
-
-          <article class="pillar-panel">
-            <div class="pp-top">
-              <span class="pp-num">03</span>
-              <span class="pp-tag">Твердые цифры</span>
-            </div>
-            <h3>Система отчетности</h3>
-            <p>Ежедневный трекинг MQL, SQL, конверсий и сумм сделок в наглядных таблицах и диаграммах за день, неделю, месяц и год.</p>
-          </article>
-
-          <article class="pillar-panel">
-            <div class="pp-top">
-              <span class="pp-num">04</span>
-              <span class="pp-tag">Конвейер сделок</span>
-            </div>
-            <h3>Порядок в CRM</h3>
-            <p>Выстроенные воронки продаж («как есть → как будет»), жесткие правила ведения сделок и нулевая потеря целевых лидов.</p>
-          </article>
-        </div>
-
-        <!-- Полноширинная лента гарантий доверия (строка 14 ODS) -->
-        <div class="trust-band">
-          <div class="tb-item">
-            <span class="tb-icon">✓</span>
-            <div>
-              <strong>Твердые артефакты навсегда</strong>
-              <span>Все таблицы, дашборды, регламенты и папки должностей остаются в компании</span>
-            </div>
-          </div>
-          <div class="tb-item">
-            <span class="tb-icon">✓</span>
-            <div>
-              <strong>Обязательная аттестация 100%</strong>
-              <span>Каждый сотрудник сдает тестирование в Google Формах по новым инструментам</span>
-            </div>
-          </div>
-          <div class="tb-item">
-            <span class="tb-icon">✓</span>
-            <div>
-              <strong>Готовность к AI-проверкам</strong>
-              <span>Чек-листы контроля звонков и встреч адаптированы для аудита AI-агентами</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= 3. ПРЕИМУЩЕСТВА (FULL-BLEED METRIC BAND) ================= -->
-    <section class="full-section section-obsidian" id="advantages">
-      <div class="edge-wrap">
-        <div class="adv-header">
-          <span class="sec-index">02 / Преимущества подхода</span>
-          <h2 class="sec-heading">Быстрый результат по двухнедельным трекам</h2>
-        </div>
-
-        <div class="adv-bento">
-          <div class="adv-tile">
-            <div class="adv-giant">≤ 12 <span>недель</span></div>
-            <h3>Небольшой срок внедрения</h3>
-            <p>От 4 недель для запуска базового управленческого контура до 12 недель для полной перестройки со скриптами и мотивацией.</p>
-          </div>
-
-          <div class="adv-tile adv-tile-accent">
-            <div class="adv-giant">2 <span>недели</span></div>
-            <h3>Индивидуальный подход</h3>
-            <p>Каждые 2 недели составляем и корректируем персональный трек развития системы под специфику и динамику вашего бизнеса.</p>
-          </div>
-
-          <div class="adv-tile">
-            <div class="adv-giant">100% <span>практика</span></div>
-            <h3>Лучшие практики рынка</h3>
-            <p>Весь список инструментов, таблиц и управленческих принципов сформирован на базе успешного опыта реальных внедрений.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= 4. ПРОГРАММЫ ВНЕДРЕНИЯ (НА ВСЮ ШИРИНУ) ================= -->
-    <section class="full-section section-surface" id="programs">
-      <div class="edge-wrap">
-        <div class="split-intro">
-          <div class="split-intro-left">
-            <span class="sec-index">03 / Программы и стоимость</span>
-            <h2 class="sec-heading">Три уровня трансформации отдела продаж</h2>
-          </div>
-          <div class="split-intro-right">
-            <p class="sec-lead">
-              Фиксированные сроки, прозрачная смета в человеко-часах и открытые образцы всех отчетных документов по каждому этапу.
-            </p>
-          </div>
-        </div>
-
-        <div class="tariffs-full-grid">
-          <!-- ТАРИФ 1: БАЗА -->
-          <article class="t-card">
-            <div class="t-head">
-              <div class="t-badges">
-                <span class="t-pill">4 недели</span>
-                <span class="t-hours">138 чел/час</span>
-              </div>
-              <h3 class="t-title">БАЗА</h3>
-              <div class="t-price">110 400 ₽</div>
-              <p class="t-summary">Фундамент регулярного управления: аудит, оргструктура, планирование и ежедневная отчетность.</p>
-            </div>
-
-            <ul class="t-list">
-              <li><span>01</span> Аудит текущей системы управления ОП (40 ч)</li>
-              <li><span>02</span> Орг. структура и описание ЦКП до 5 сотр. (16 ч)</li>
-              <li><span>03</span> Планирование ОП на месяц и неделю (32 ч)</li>
-              <li><span>04</span> Внедрение ежедневной отчетности и диаграмм (40 ч)</li>
-              <li><span>05</span> Обучение и аттестация сотрудников на 100% (10 ч)</li>
+            <ul class="practice-items">
+              <li>Расторжение брака</li>
+              <li>Раздел имущества супругов</li>
+              <li>Алиментные обязательства</li>
+              <li>Место жительства детей</li>
+              <li>Порядок общения с детьми</li>
+              <li>Установление отцовства</li>
+              <li>Брачные договоры</li>
             </ul>
-
-            <div class="t-foot">
-              <a href="#webinar" class="btn btn-outline-full js-choose-tariff" data-tariff="БАЗА (4 недели — 110 400 ₽)">Выбрать «База»</a>
-              <button type="button" class="t-spec-btn js-open-modal" data-modal-tier="baza">
-                <span>Отчетные документы и примеры таблиц</span>
-                <span>↗</span>
-              </button>
-            </div>
-          </article>
-
-          <!-- ТАРИФ 2: ЭКСПЕРТ -->
-          <article class="t-card t-card-featured">
-            <div class="t-ribbon">Оптимальный выбор</div>
-            <div class="t-head">
-              <div class="t-badges">
-                <span class="t-pill t-pill-accent">8 недель</span>
-                <span class="t-hours">252 чел/час</span>
-              </div>
-              <h3 class="t-title">ЭКСПЕРТ</h3>
-              <div class="t-price">201 600 ₽</div>
-              <p class="t-summary">Системный порядок в задачах, стандартах должности менеджера и архитектуре воронок CRM.</p>
-            </div>
-
-            <ul class="t-list">
-              <li class="t-highlight"><span>★</span> Все результаты и документы программы «База» (138 ч)</li>
-              <li><span>02</span> Регламент и принципы работы с задачами (24 ч)</li>
-              <li><span>03</span> Разработка Папки должности менеджера ОП (40 ч)</li>
-              <li><span>04</span> Аудит текущей CRM-системы до 5 воронок (40 ч)</li>
-              <li><span>05</span> Обучение и итоговая аттестация на 100% (10 ч)</li>
-            </ul>
-
-            <div class="t-foot">
-              <a href="#webinar" class="btn btn-accent btn-full js-choose-tariff" data-tariff="ЭКСПЕРТ (8 недель — 201 600 ₽)">Выбрать «Эксперт»</a>
-              <button type="button" class="t-spec-btn js-open-modal" data-modal-tier="expert">
-                <span>Отчетные документы и примеры таблиц</span>
-                <span>↗</span>
-              </button>
-            </div>
-          </article>
-
-          <!-- ТАРИФ 3: ПРОФИ -->
-          <article class="t-card">
-            <div class="t-head">
-              <div class="t-badges">
-                <span class="t-pill">12 недель</span>
-                <span class="t-hours">422 чел/час</span>
-              </div>
-              <h3 class="t-title">ПРОФИ</h3>
-              <div class="t-price">337 600 ₽</div>
-              <p class="t-summary">Максимальная комплектация: скрипты, сценарии встреч, AI-контроль качества и система мотивации.</p>
-            </div>
-
-            <ul class="t-list">
-              <li class="t-highlight"><span>★</span> Все результаты и документы программы «Эксперт» (252 ч)</li>
-              <li><span>02</span> Скрипт звонка, сценарий и презентация встречи (80 ч)</li>
-              <li><span>03</span> Внедрение контроля качества (AI-ready чек-листы) (40 ч)</li>
-              <li><span>04</span> Система вознаграждения менеджеров ОП (40 ч)</li>
-              <li><span>05</span> Обучение и итоговая аттестация на 100% (10 ч)</li>
-            </ul>
-
-            <div class="t-foot">
-              <a href="#webinar" class="btn btn-outline-full js-choose-tariff" data-tariff="ПРОФИ (12 недель — 337 600 ₽)">Выбрать «Профи»</a>
-              <button type="button" class="t-spec-btn js-open-modal" data-modal-tier="profi">
-                <span>Отчетные документы и примеры таблиц</span>
-                <span>↗</span>
-              </button>
-            </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ================= 5. КОМАНДА / КОНСУЛЬТАНТ АНДРЕЙ САХАРОВ ================= -->
-    <section class="full-section section-obsidian" id="expert">
-      <div class="edge-wrap">
-        <div class="expert-full-split">
-          <!-- Левая колонка: Крупный портрет директора (запайка) -->
-          <div class="expert-visual-col">
-            <div class="photo-box expert-photo-box">
-              <img
-                id="expertPhoto"
-                src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=1400&q=85"
-                alt="Андрей Сахаров — основатель и ведущий консультант «За гранью продаж»"
-              />
-              <div class="photo-gradient"></div>
-              <button type="button" class="replace-photo-btn" data-target="expertPhoto">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
-                  <circle cx="12" cy="13" r="4"/>
-                </svg>
-                <span>Ваше фото (запайка)</span>
-              </button>
-              <div class="expert-photo-caption">
-                <strong>Андрей Сахаров</strong>
-                <span>Основатель «За гранью продаж» • Ведущий консультант</span>
-              </div>
-            </div>
+    <!-- ======================================================================
+         7. HOW IT WORKS (Big-Tech 4-Step Workflow)
+         ====================================================================== -->
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Процесс работы</span>
+          <h2 class="section-title">От описания ситуации до проверенного юриста за 4 шага</h2>
+          <p class="section-desc">
+            Никакого спама от десятков случайных колл-центров — только структурированный подбор и прямой контакт с выбранным вами специалистом.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">01</div>
+            <h3>Опишите ситуацию</h3>
+            <p>Выберите категорию права, регион и кратко опишите суть вопроса без указания лишних персональных данных.</p>
           </div>
-
-          <!-- Правая колонка: Опыт и специализация -->
-          <div class="expert-text-col">
-            <span class="sec-index">04 / Команда и экспертиза</span>
-            <h2 class="sec-heading">Ваш консультант — Андрей Сахаров</h2>
-            <p class="expert-lead">
-              Практик построения и реорганизации отделов продаж. Переводит коммерческие подразделения из режима «ручного тушения пожаров» в систему с четким планированием, прозрачной CRM и измеримым ЦКП каждой роли.
-            </p>
-
-            <div class="expert-bento-grid">
-              <div class="eb-card">
-                <span class="eb-num">50+ проектов</span>
-                <strong>Аудит и построение ОП</strong>
-                <p>Практический опыт внедрения систем управления продажами в B2B и B2C компаниях.</p>
-              </div>
-              <div class="eb-card">
-                <span class="eb-num">MQL → SQL</span>
-                <strong>Управленческая аналитика</strong>
-                <p>Сквозная декомпозиция планов от новых лидов до чистой выручки в ежедневных дашбордах.</p>
-              </div>
-              <div class="eb-card">
-                <span class="eb-num">Регламенты</span>
-                <strong>Папки должностей и ЦКП</strong>
-                <p>Стандартизация работы менеджеров: карты болей ЦА, обработка возражений и правила CRM.</p>
-              </div>
-              <div class="eb-card">
-                <span class="eb-num">AI-Ready</span>
-                <strong>Контроль качества</strong>
-                <p>Разработка скриптов звонков и сценариев встреч с чек-листами под проверку AI-агентами.</p>
-              </div>
-            </div>
+          <div class="step-card">
+            <div class="step-num">02</div>
+            <h3>Прозрачный расчёт</h3>
+            <p>Алгоритм Legal Match оценивает релевантность каждого профиля по 5 открытым критериям от 0 до 100 баллов.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">03</div>
+            <h3>Изучите Legal ID</h3>
+            <p>Проверьте отметки о дипломе, статусе адвоката и реальных обезличенных кейсах по вашей категории спора.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">04</div>
+            <h3>Свяжитесь напрямую</h3>
+            <p>Направьте обращение выбранному юристу с вашим явным согласием и согласуйте очную или дистанционную консультацию.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ================= 6. ФОРМА ЗАПИСИ НА ВЕБИНАР ================= -->
-    <section class="full-section section-cta" id="webinar">
-      <div class="edge-wrap">
-        <div class="cta-full-grid">
-          <div class="cta-left">
-            <span class="sec-index">05 / Запись на вебинар</span>
-            <h2 class="sec-heading">Разберем архитектуру отдела продаж на живом вебинаре</h2>
-            <p class="sec-lead">
-              Покажем реальные шаблоны планирования, дашборды ежедневной отчетности и пошаговый алгоритм сокращения разрыва между планом и фактом за 4–12 недель.
-            </p>
+    <!-- ======================================================================
+         8. ENTERPRISE SECURITY & PRINCIPLES (Dark Navy Showcase)
+         ====================================================================== -->
+    <section class="section section-dark" id="security">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Принципы LegalCodex</span>
+          <h2 class="section-title">Безопасность, независимость и законность в основе архитектуры</h2>
+          <p class="section-desc">
+            Платформа создаётся по стандартам корпоративных финтех- и юридических систем Российской Федерации.
+          </p>
+        </div>
 
-            <div class="cta-check-list">
-              <div class="ccl-item">
-                <span>01</span>
-                <p>Шаблоны оргструктуры и описания Ценного Конечного Продукта (ЦКП)</p>
-              </div>
-              <div class="ccl-item">
-                <span>02</span>
-                <p>Таблицы декомпозиции плана месяца и недели (MQL, SQL, сделки)</p>
-              </div>
-              <div class="ccl-item">
-                <span>03</span>
-                <p>Примеры Папки должности, скриптов и AI-чек-листов контроля качества</p>
+        <div class="security-grid">
+          <article class="security-card">
+            <div class="security-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </div>
+            <h3>Локализация и 152-ФЗ</h3>
+            <p>Все серверы, базы данных и закрытое файловое хранилище размещаются на территории РФ с шифрованием HTTPS и строгим аудитом доступа.</p>
+          </article>
+
+          <article class="security-card">
+            <div class="security-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <polyline points="9 12 11 14 15 10"></polyline>
+              </svg>
+            </div>
+            <h3>Статус нельзя купить</h3>
+            <p>Мы разделяем проверку личности, образования, статуса адвоката и опыта. Оплата подписки никогда не влияет на результат верификации.</p>
+          </article>
+
+          <article class="security-card">
+            <div class="security-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+              </svg>
+            </div>
+            <h3>Честная выдача без рекламы</h3>
+            <p>Запрещено скрытое платное продвижение в выдаче. Система объясняет, почему предложен каждый юрист, и никогда не даёт ложных гарантий исхода дела.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         9. B2B BANNER FOR LAWYERS & LAW FIRMS
+         ====================================================================== -->
+    <section class="section">
+      <div class="container">
+        <div class="b2b-banner">
+          <div>
+            <span class="section-kicker" style="color: var(--gold-400);">Закрытый пилот для специалистов</span>
+            <h2>Вы практикующий юрист или адвокат? Получите верифицированный Legal ID</h2>
+            <p>
+              Соберите структурированное портфолио подтверждённой практики и получайте целевые обращения клиентов, точно соответствующие вашей специализации. На этапе пилота участие полностью бесплатно.
+            </p>
+            <ul class="b2b-perks">
+              <li>✓ Бесплатная верификация в пилоте</li>
+              <li>✓ Только целевые обращения по профилю</li>
+              <li>✓ Контроль публичности контактов</li>
+            </ul>
+          </div>
+          <div class="b2b-actions">
+            <button type="button" class="btn btn-gold btn-lg" data-open-modal="lawyer">Подать заявку в Legal ID</button>
+            <span style="font-size: 0.78rem; color: rgba(226, 232, 240, 0.65);">Проверка документов занимает до 2 рабочих дней</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         10. FAQ ACCORDION
+         ====================================================================== -->
+    <section class="section section-subtle" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Вопросы и ответы</span>
+          <h2 class="section-title">Частые вопросы о LegalCodex</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item is-open">
+            <button type="button" class="faq-trigger">
+              <span>Чем проверка Legal ID отличается от обычных каталогов юристов?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-body" style="max-height: 220px;">
+              <div class="faq-body-inner">
+                В обычных агрегаторах верхние строчки часто занимают те, кто заплатил за рекламу, а опыт указывается «со слов». В LegalCodex каждая отметка — личность, диплом, статус адвоката и практический опыт — подтверждается отдельно с фиксацией даты и основания решения модератора.
               </div>
             </div>
           </div>
 
-          <div class="cta-right">
-            <div class="form-panel">
-              <form id="leadForm" class="lead-form" novalidate>
-                <h3>Отправить заявку</h3>
-                <p class="form-hint">Оставьте имя и телефон — пришлем ссылку на вебинар и примеры таблиц</p>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger">
+              <span>Сколько стоит подбор юриста на этапе MVP?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-body">
+              <div class="faq-body-inner">
+                В рамках закрытого пилота MVP подбор специалистов и создание профиля Legal ID полностью бесплатны. В дальнейшем базовая регистрация останется доступной, а расширенные инструменты рабочего пространства и ИИ-аналитики будут развиваться по прозрачной подписочной модели.
+              </div>
+            </div>
+          </div>
 
-                <div class="f-group">
-                  <label for="userName">Ваше имя</label>
-                  <input type="text" id="userName" name="name" placeholder="Как к вам обращаться" required autocomplete="name" />
-                  <span class="f-err" id="nameError">Пожалуйста, укажите имя</span>
-                </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger">
+              <span>Передаются ли мои данные сторонним лицам или рекламным сетям?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-body">
+              <div class="faq-body-inner">
+                Нет. На платформе отсутствует сторонняя реклама и массовый «слив» заявок в колл-центры. Контакты клиента передаются исключительно выбранному им конкретному специалисту и только при наличии отдельного согласия в рамках 152-ФЗ.
+              </div>
+            </div>
+          </div>
 
-                <div class="f-group">
-                  <label for="userPhone">Телефон</label>
-                  <input type="tel" id="userPhone" name="phone" placeholder="+7 (___) ___-__-__" required autocomplete="tel" />
-                  <span class="f-err" id="phoneError">Введите корректный номер телефона</span>
-                </div>
-
-                <div class="f-group">
-                  <label for="userTariff">Формат участия</label>
-                  <select id="userTariff" name="tariff">
-                    <option value="Запись на вебинар">Участие в ближайшем вебинаре</option>
-                    <option value="БАЗА (4 недели — 110 400 ₽)">Программа «База» (4 недели — 110 400 ₽)</option>
-                    <option value="ЭКСПЕРТ (8 недель — 201 600 ₽)">Программа «Эксперт» (8 недель — 201 600 ₽)</option>
-                    <option value="ПРОФИ (12 недель — 337 600 ₽)">Программа «Профи» (12 недель — 337 600 ₽)</option>
-                  </select>
-                </div>
-
-                <button type="submit" class="btn btn-accent btn-xl btn-full">Отправить заявку</button>
-                <span class="f-privacy">Нажимая кнопку, вы соглашаетесь на обработку персональных данных</span>
-              </form>
-
-              <div id="formSuccess" class="form-done" hidden>
-                <div class="done-badge">✓</div>
-                <h3>Заявка принята</h3>
-                <p id="successText">Мы свяжемся с вами в ближайшее время.</p>
-                <button type="button" class="btn btn-glass btn-full" id="resetFormBtn">Отправить еще одну заявку</button>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger">
+              <span>Можно ли найти специалиста, если я нахожусь не в Москве?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-body">
+              <div class="faq-body-inner">
+                Да. Платформа работает по всей территории Российской Федерации: вы можете выбрать свой субъект РФ и город либо отметить дистанционный формат работы для онлайн-консультаций и подготовки процессуальных документов.
               </div>
             </div>
           </div>
@@ -518,66 +527,106 @@
     </section>
   </main>
 
-  <!-- ================= 7. КОНТАКТЫ (FULL-WIDTH FOOTER) ================= -->
-  <footer class="site-footer" id="contacts">
-    <div class="edge-wrap">
+  <!-- ======================================================================
+       11. ENTERPRISE FOOTER
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
       <div class="footer-grid">
-        <div class="f-col">
-          <div class="brand">
-            <span class="brand-icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-                <path d="M3 3v18h18" />
-                <path d="m19 9-5 5-4-4-3 3" />
-              </svg>
-            </span>
-            <span class="brand-text">
-              <strong>ЗА ГРАНЬЮ ПРОДАЖ</strong>
-              <small>Системы управления продажами</small>
-            </span>
-          </div>
+        <div>
+          <a href="#top" class="brand-link">
+            <img src="assets/logo.svg" alt="LegalCodex" class="brand-logo-img">
+            <span class="brand-name">Legal<span>Codex</span></span>
+          </a>
+          <p class="footer-desc">
+            Цифровая юридическая экосистема Российской Федерации: Legal ID, Legal Match и защищённая инфраструктура взаимодействия клиентов и специалистов права.
+          </p>
         </div>
 
-        <div class="f-col">
-          <span class="f-label">Телефон</span>
-          <a href="tel:+79000000000" class="f-val">+7 (900) 000-00-00</a>
+        <div class="footer-col">
+          <h4>Платформа</h4>
+          <ul>
+            <li><a href="#match">Подобрать юриста (Legal Match)</a></li>
+            <li><a href="#experts">Реестр экспертов (Legal ID)</a></li>
+            <li><a href="#practices">Направления права</a></li>
+            <li><a href="#how-it-works">Как работает алгоритм</a></li>
+          </ul>
         </div>
 
-        <div class="f-col">
-          <span class="f-label">Адрес</span>
-          <span class="f-val">г. Москва, Пресненская наб., 12</span>
+        <div class="footer-col">
+          <h4>Правовая информация</h4>
+          <ul>
+            <li><a href="#security">Политика обработки ПДн (152-ФЗ)</a></li>
+            <li><a href="#security">Пользовательское соглашение</a></li>
+            <li><a href="#security">Регламент проверки Legal ID</a></li>
+            <li><a href="#faq">Частые вопросы</a></li>
+          </ul>
         </div>
 
-        <div class="f-col">
-          <span class="f-label">Соцсети</span>
-          <div class="f-socials">
-            <a href="https://t.me/" target="_blank" rel="noopener">Telegram</a>
-            <a href="https://vk.com/" target="_blank" rel="noopener">VK</a>
-            <a href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a>
-          </div>
+        <div class="footer-col">
+          <h4>Центральный офис</h4>
+          <ul>
+            <li>г. Москва, Пресненская наб., д. 12</li>
+            <li>Пн–Пт: 09:00 – 19:00 (МСК)</li>
+            <li><a href="mailto:info@legalcodex.ru">info@legalcodex.ru</a></li>
+            <li>ООО «LEGALCODEX» · Российская Федерация</li>
+          </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <span>© 2026 Компания «За гранью продаж». Консультант — Андрей Сахаров.</span>
+        <div>© 2026 ООО «LEGALCODEX». Все права защищены.</div>
+        <div class="footer-disclaimer">
+          Проверка LegalCodex является самостоятельной проверкой достоверности представленных сведений и не заменяет государственные реестры, лицензирование или официальную профессиональную аттестацию. Платформа не гарантирует исход судебного дела.
+        </div>
       </div>
     </div>
   </footer>
 
-  <!-- ================= МОДАЛЬНОЕ ОКНО СПЕЦИФИКАЦИИ И ДОКУМЕНТОВ ================= -->
-  <div class="modal-overlay" id="specModal" aria-hidden="true">
-    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <div class="modal-top">
-        <div class="modal-tabs">
-          <button type="button" class="m-tab active" data-tier="baza">База (4 нед.)</button>
-          <button type="button" class="m-tab" data-tier="expert">Эксперт (8 нед.)</button>
-          <button type="button" class="m-tab" data-tier="profi">Профи (12 нед.)</button>
+  <!-- ======================================================================
+       12. INTERACTIVE MODAL (Client Request / Lawyer Legal ID Application)
+       ====================================================================== -->
+  <div class="modal-backdrop" id="actionModal" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="modal-close" id="closeModalBtn" aria-label="Закрыть">&times;</button>
+      <h3 class="modal-title" id="modalTitle">Обращение к специалисту</h3>
+      <p class="modal-subtitle" id="modalSubtitle">Оставьте контакты для связи с выбранным юристом.</p>
+
+      <form class="modal-form" id="modalForm">
+        <input type="hidden" id="modalTypeInput" value="client">
+        <div class="form-field">
+          <label for="modalName">Ваше имя / ФИО</label>
+          <input type="text" id="modalName" class="form-control" required placeholder="Александр Петров">
         </div>
-        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Закрыть">✕</button>
+        <div class="form-field">
+          <label for="modalContact">Телефон или электронная почта</label>
+          <input type="text" id="modalContact" class="form-control" required placeholder="+7 (999) 000-00-00 или email@example.ru">
+        </div>
+        <div class="form-field" id="modalExtraField">
+          <label for="modalNote" id="modalNoteLabel">Кратко о задаче (без паспортных данных)</label>
+          <textarea id="modalNote" class="form-control" rows="3" placeholder="Опишите суть вопроса в 1–2 предложениях"></textarea>
+        </div>
+
+        <!-- Separate 152-FZ Consent Checkboxes per ТЗ №1 п. 4.1 & 7.2 -->
+        <label class="checkbox-row">
+          <input type="checkbox" required>
+          <span>Даю отдельное согласие на обработку персональных данных в соответствии с Федеральным законом № 152-ФЗ.</span>
+        </label>
+        <label class="checkbox-row">
+          <input type="checkbox" required>
+          <span id="modalSecondConsentText">Принимаю Пользовательское соглашение и согласен на передачу обращения выбранному специалисту.</span>
+        </label>
+
+        <button type="submit" class="btn btn-navy btn-lg" id="modalSubmitBtn">Отправить обращение</button>
+      </form>
+
+      <div class="toast-success" id="modalSuccess">
+        <strong>Заявка успешно зарегистрирована!</strong><br>
+        В рамках пилотного запуска уведомление направлено в личный кабинет. Мы свяжемся с вами в рабочее время.
       </div>
-      <div class="modal-content" id="modalBody"></div>
     </div>
   </div>
 
-  <script src="script.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
