@@ -2,7 +2,8 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0B1D36">
   <title>LegalCodex — Цифровая экосистема проверенных юристов и адвокатов РФ</title>
   <meta name="description" content="LegalCodex — российская LegalTech-платформа: независимая проверка профилей юристов (Legal ID) и прозрачный подбор специалистов по подтверждённому опыту (Legal Match).">
   <link rel="icon" type="image/jpeg" href="assets/logo.jpg">
@@ -49,18 +50,52 @@
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
         </button>
-        <button type="button" class="btn btn-ghost-light" data-open-modal="lawyer">Для юристов</button>
-        <a href="#match" class="btn btn-gold">Найти специалиста</a>
-        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Меню">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <button type="button" class="btn btn-ghost-light header-desktop-cta" data-open-modal="lawyer">Для юристов</button>
+        <a href="#match" class="btn btn-gold header-desktop-cta">Найти специалиста</a>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg class="icon-burger" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <line x1="3" y1="6" x2="21" y2="6"></line>
             <line x1="3" y1="12" x2="21" y2="12"></line>
             <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
           </svg>
         </button>
       </div>
     </div>
   </header>
+
+  <!-- Mobile Slide-Out Navigation Drawer -->
+  <div class="mobile-drawer-backdrop" id="mobileDrawerBackdrop" aria-hidden="true"></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Мобильное меню" aria-hidden="true">
+    <div class="mobile-drawer-head">
+      <a href="#top" class="brand-link mobile-drawer-link">
+        <img src="assets/logo.jpg" alt="LegalCodex" class="brand-logo-img">
+        <span class="brand-name">Legal<span>Codex</span></span>
+      </a>
+      <button type="button" class="mobile-drawer-close" id="closeMobileDrawerBtn" aria-label="Закрыть меню">&times;</button>
+    </div>
+
+    <nav class="mobile-drawer-nav">
+      <a href="#match" class="mobile-drawer-link"><span>01</span> Подобрать юриста</a>
+      <a href="#experts" class="mobile-drawer-link"><span>02</span> Эксперты Legal ID</a>
+      <a href="#practices" class="mobile-drawer-link"><span>03</span> Направления права</a>
+      <a href="#how-it-works" class="mobile-drawer-link"><span>04</span> Как это работает</a>
+      <a href="#security" class="mobile-drawer-link"><span>05</span> Безопасность 152-ФЗ</a>
+      <a href="#faq" class="mobile-drawer-link"><span>06</span> Частые вопросы</a>
+    </nav>
+
+    <div class="mobile-drawer-footer">
+      <button type="button" class="mobile-theme-row" id="mobileThemeToggleBtn">
+        <span>Оформление сайта</span>
+        <strong id="mobileThemeLabel">Тёмная тема</strong>
+      </button>
+      <a href="#match" class="btn btn-gold btn-lg mobile-drawer-link" style="width:100%;">Найти специалиста</a>
+      <button type="button" class="btn btn-ghost-light btn-lg" id="mobileLawyerCta" style="width:100%;">Подключить Legal ID</button>
+    </div>
+  </aside>
 
   <!-- ======================================================================
        2. HERO SECTION — 88% FIRST SCREEN FULL-BLEED EDITORIAL SLIDER
@@ -587,7 +622,7 @@
         </div>
         <div class="form-field">
           <label for="modalContact">Телефон или электронная почта</label>
-          <input type="text" id="modalContact" class="form-control" required placeholder="+7 (999) 000-00-00 или email@example.ru">
+          <input type="text" id="modalContact" class="form-control" required placeholder="+7 (999) 000-00-00 или email">
         </div>
         <div class="form-field" id="modalExtraField">
           <label for="modalNote" id="modalNoteLabel">Кратко о задаче (без паспортных данных)</label>
@@ -612,6 +647,12 @@
         В рамках пилотного запуска уведомление направлено в личный кабинет. Мы свяжемся с вами в рабочее время.
       </div>
     </div>
+  </div>
+
+  <!-- Mobile Sticky Bottom Quick-Action Bar (appears after hero on phones) -->
+  <div class="mobile-bottom-bar" id="mobileBottomBar" aria-label="Быстрые действия">
+    <a href="#match" class="btn btn-gold mobile-bar-btn">Подобрать юриста</a>
+    <button type="button" class="btn btn-ghost-light mobile-bar-btn" data-open-modal="lawyer">Для юристов</button>
   </div>
 
   <script src="app.js"></script>

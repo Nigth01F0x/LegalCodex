@@ -13,35 +13,48 @@
      0. DARK / LIGHT THEME TOGGLE (Persisted in localStorage)
      ------------------------------------------------------------------------ */
   const themeToggleBtn = document.getElementById('themeToggleBtn');
+  const mobileThemeToggleBtn = document.getElementById('mobileThemeToggleBtn');
+  const mobileThemeLabel = document.getElementById('mobileThemeLabel');
+  const metaThemeColor = document.querySelector('meta[name="theme-color"]');
   const rootEl = document.documentElement;
   const savedTheme = localStorage.getItem('legalcodex-theme');
 
-  if (savedTheme === 'dark') {
-    rootEl.setAttribute('data-theme', 'dark');
+  function applyTheme(theme) {
+    const isDark = theme === 'dark';
+    if (isDark) {
+      rootEl.setAttribute('data-theme', 'dark');
+    } else {
+      rootEl.removeAttribute('data-theme');
+    }
+    if (mobileThemeLabel) {
+      mobileThemeLabel.textContent = isDark ? 'Светлая тема' : 'Тёмная тема';
+    }
+    if (metaThemeColor) {
+      metaThemeColor.setAttribute('content', isDark ? '#07090D' : '#0B1D36');
+    }
+    localStorage.setItem('legalcodex-theme', isDark ? 'dark' : 'light');
   }
 
-  if (themeToggleBtn) {
-    themeToggleBtn.addEventListener('click', () => {
-      const isDark = rootEl.getAttribute('data-theme') === 'dark';
-      const nextTheme = isDark ? 'light' : 'dark';
-      if (nextTheme === 'dark') {
-        rootEl.setAttribute('data-theme', 'dark');
-      } else {
-        rootEl.removeAttribute('data-theme');
-      }
-      localStorage.setItem('legalcodex-theme', nextTheme);
-    });
+  applyTheme(savedTheme === 'dark' ? 'dark' : 'light');
+
+  function toggleTheme() {
+    const isDark = rootEl.getAttribute('data-theme') === 'dark';
+    applyTheme(isDark ? 'light' : 'dark');
   }
+
+  if (themeToggleBtn) themeToggleBtn.addEventListener('click', toggleTheme);
+  if (mobileThemeToggleBtn) mobileThemeToggleBtn.addEventListener('click', toggleTheme);
 
   /* ------------------------------------------------------------------------
-     1. MINIMALIST HEADER: TRANSPARENT ON SCROLL DOWN
+     1. MINIMALIST HEADER (Transparent on Scroll) + STICKY MOBILE BOTTOM BAR
      ------------------------------------------------------------------------ */
   const header = document.getElementById('siteHeader');
+  const mobileBottomBar = document.getElementById('mobileBottomBar');
   const handleScroll = () => {
-    if (window.scrollY > 36) {
-      header.classList.add('is-scrolled');
-    } else {
-      header.classList.remove('is-scrolled');
+    const y = window.scrollY;
+    header.classList.toggle('is-scrolled', y > 36);
+    if (mobileBottomBar) {
+      mobileBottomBar.classList.toggle('is-visible', y > 320);
     }
   };
   window.addEventListener('scroll', handleScroll, { passive: true });
@@ -597,11 +610,54 @@
     modalSuccess.style.display = 'block';
   });
 
-  /* Mobile menu quick scroll fallback */
+  /* ------------------------------------------------------------------------
+     6. MOBILE SLIDE-OUT NAVIGATION DRAWER
+     ------------------------------------------------------------------------ */
   const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+  const closeMobileDrawerBtn = document.getElementById('closeMobileDrawerBtn');
+  const mobileDrawer = document.getElementById('mobileDrawer');
+  const mobileDrawerBackdrop = document.getElementById('mobileDrawerBackdrop');
+  const mobileLawyerCta = document.getElementById('mobileLawyerCta');
+
+  function setDrawerOpen(open) {
+    if (!mobileDrawer || !mobileMenuBtn) return;
+    mobileDrawer.classList.toggle('is-open', open);
+    mobileDrawerBackdrop.classList.toggle('is-open', open);
+    mobileMenuBtn.classList.toggle('is-open', open);
+    mobileMenuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    mobileDrawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+
   if (mobileMenuBtn) {
     mobileMenuBtn.addEventListener('click', () => {
-      document.getElementById('match').scrollIntoView({ behavior: 'smooth' });
+      const isOpen = mobileDrawer.classList.contains('is-open');
+      setDrawerOpen(!isOpen);
     });
   }
+
+  if (mobileDrawerBackdrop) {
+    mobileDrawerBackdrop.addEventListener('click', () => setDrawerOpen(false));
+  }
+
+  if (closeMobileDrawerBtn) {
+    closeMobileDrawerBtn.addEventListener('click', () => setDrawerOpen(false));
+  }
+
+  document.querySelectorAll('.mobile-drawer-link').forEach((link) => {
+    link.addEventListener('click', () => setDrawerOpen(false));
+  });
+
+  if (mobileLawyerCta) {
+    mobileLawyerCta.addEventListener('click', () => {
+      setDrawerOpen(false);
+      openModal('lawyer');
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && mobileDrawer && mobileDrawer.classList.contains('is-open')) {
+      setDrawerOpen(false);
+    }
+  });
 })();
