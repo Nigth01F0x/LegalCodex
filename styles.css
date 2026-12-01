@@ -517,22 +517,12 @@ html[data-theme="dark"] .theme-toggle-btn .icon-moon {
 }
 
 .slider-tab-fill {
-  width: 0%;
+  width: 100%;
   height: 100%;
   background: var(--gold-400);
-}
-
-.slider-tab.is-active .slider-tab-fill {
-  animation: slideProgress 6.5s linear forwards;
-}
-
-.hero-section.is-paused .slider-tab.is-active .slider-tab-fill {
-  animation-play-state: paused;
-}
-
-@keyframes slideProgress {
-  from { width: 0%; }
-  to { width: 100%; }
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
 }
 
 .slider-tab-num {

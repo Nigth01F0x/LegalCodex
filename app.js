@@ -48,21 +48,21 @@
   handleScroll();
 
   /* ------------------------------------------------------------------------
-     2. FULL-BLEED HERO SLIDER
+     2. FULL-BLEED HERO SLIDER (Single rAF clock — never freezes or desyncs)
      ------------------------------------------------------------------------ */
   const heroSection = document.getElementById('heroSection');
   const slides = Array.from(document.querySelectorAll('.hero-slide'));
   const tabs = Array.from(document.querySelectorAll('.slider-tab'));
-  const prevBtn = document.getElementById('prevSlideBtn');
-  const nextBtn = document.getElementById('nextSlideBtn');
+  const tabFills = tabs.map((tab) => tab.querySelector('.slider-tab-fill'));
 
   let currentSlide = 0;
-  let slideTimer = null;
+  let slideStartTime = performance.now();
   const SLIDE_DURATION = 6500;
 
   function goToSlide(index) {
     const total = slides.length;
     currentSlide = (index + total) % total;
+    slideStartTime = performance.now();
 
     slides.forEach((slide, idx) => {
       slide.classList.toggle('is-active', idx === currentSlide);
@@ -72,23 +72,25 @@
       const isActive = idx === currentSlide;
       tab.classList.toggle('is-active', isActive);
       tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
-      // Restart CSS progress animation cleanly
-      if (isActive) {
-        const fill = tab.querySelector('.slider-tab-fill');
-        fill.style.animation = 'none';
-        void fill.offsetWidth;
-        fill.style.animation = '';
+      if (tabFills[idx]) {
+        tabFills[idx].style.transform = 'scaleX(0)';
       }
     });
-
-    restartAutoplay();
   }
 
-  function restartAutoplay() {
-    clearInterval(slideTimer);
-    slideTimer = setInterval(() => {
+  function tickSlider(now) {
+    const elapsed = now - slideStartTime;
+    const progress = Math.min(Math.max(elapsed / SLIDE_DURATION, 0), 1);
+
+    if (tabFills[currentSlide]) {
+      tabFills[currentSlide].style.transform = `scaleX(${progress})`;
+    }
+
+    if (progress >= 1) {
       goToSlide(currentSlide + 1);
-    }, SLIDE_DURATION);
+    }
+
+    requestAnimationFrame(tickSlider);
   }
 
   tabs.forEach((tab) => {
@@ -97,17 +99,10 @@
     });
   });
 
-  if (prevBtn) prevBtn.addEventListener('click', () => goToSlide(currentSlide - 1));
-  if (nextBtn) nextBtn.addEventListener('click', () => goToSlide(currentSlide + 1));
-
-  heroSection.addEventListener('mouseenter', () => {
-    heroSection.classList.add('is-paused');
-    clearInterval(slideTimer);
-  });
-
-  heroSection.addEventListener('mouseleave', () => {
-    heroSection.classList.remove('is-paused');
-    restartAutoplay();
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) {
+      slideStartTime = performance.now();
+    }
   });
 
   document.addEventListener('keydown', (e) => {
@@ -128,7 +123,8 @@
     }
   }, { passive: true });
 
-  restartAutoplay();
+  goToSlide(0);
+  requestAnimationFrame(tickSlider);
 
   /* ------------------------------------------------------------------------
      2.5. SCROLL-REVEAL ENGINE ("Materialize from below on scroll down")
