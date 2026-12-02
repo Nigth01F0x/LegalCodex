@@ -541,6 +541,10 @@ html[data-theme="dark"] .theme-toggle-btn .icon-moon {
   line-height: 1.3;
 }
 
+.tab-label-mobile {
+  display: none;
+}
+
 .slider-arrows {
   display: flex;
   align-items: center;
@@ -1600,17 +1604,35 @@ html[data-theme="dark"] .mobile-drawer {
     height: 42px;
   }
   .hero-section {
-    height: 86svh;
-    min-height: 560px;
+    height: 85svh;
+    min-height: 540px;
     max-height: 860px;
   }
-  .hero-content-wrap {
-    padding-top: 84px;
-    padding-bottom: 116px;
+  /* Per-slide focal framing so eye-catching subjects stay centered on vertical screens */
+  .hero-bg-office {
+    object-position: 73% 36%;
   }
+  .hero-bg-lawyers {
+    object-position: 80% 18%;
+  }
+  .hero-bg-codex {
+    object-position: 84% 62%;
+  }
+  .hero-content-wrap {
+    justify-content: flex-end;
+    padding-top: 84px;
+    padding-bottom: 108px;
+  }
+  /* Keep top 50% of photo crystal-clear & vivid; fade cleanly only under lower text */
   .hero-scrim {
-    background:
-      linear-gradient(180deg, rgba(6, 16, 31, 0.62) 0%, rgba(6, 16, 31, 0.36) 38%, rgba(6, 16, 31, 0.88) 100%);
+    background: linear-gradient(
+      180deg,
+      rgba(6, 14, 28, 0.36) 0%,
+      rgba(6, 14, 28, 0.02) 18%,
+      rgba(6, 14, 28, 0.04) 44%,
+      rgba(6, 14, 28, 0.72) 69%,
+      rgba(6, 14, 28, 0.96) 100%
+    );
   }
   .slider-tabs {
     grid-template-columns: repeat(3, 1fr);
@@ -1675,60 +1697,90 @@ html[data-theme="dark"] .mobile-drawer {
     height: 40px;
   }
   .hero-section {
-    height: 84svh;
+    height: 82svh;
     min-height: 520px;
+    max-height: 760px;
   }
   .hero-content-wrap {
     justify-content: flex-end;
-    padding-top: 76px;
-    padding-bottom: 112px;
+    padding-top: 72px;
+    padding-bottom: 84px;
   }
   .hero-eyebrow {
-    font-size: 0.72rem;
+    font-size: 0.66rem;
+    letter-spacing: 0.12em;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(11, 29, 54, 0.56);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(200, 162, 83, 0.35);
     margin-bottom: 12px;
+    width: fit-content;
+  }
+  .hero-eyebrow::before {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
   }
   .hero-title {
-    font-size: clamp(1.7rem, 7.2vw, 2.25rem);
-    margin-bottom: 14px;
+    font-size: clamp(1.48rem, 6.2vw, 1.85rem);
+    line-height: 1.16;
+    letter-spacing: -0.025em;
+    margin-bottom: 10px;
+    max-width: 100%;
   }
   .hero-subtitle {
-    font-size: 0.94rem;
-    line-height: 1.55;
+    font-size: 0.84rem;
+    line-height: 1.48;
+    color: rgba(236, 242, 248, 0.78);
     margin-bottom: 0;
+    max-width: 340px;
   }
   .hero-controls-bar {
-    padding-bottom: 20px;
+    padding-bottom: 18px;
   }
   .slider-tabs {
     gap: 10px;
   }
   .slider-tab-track {
-    margin-bottom: 8px;
+    height: 2.5px;
+    margin-bottom: 7px;
   }
-  .slider-tab-label {
-    font-size: 0.71rem;
-    line-height: 1.25;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+  .slider-tab-num {
+    display: inline-block;
+    font-size: 0.68rem;
+    margin-right: 5px;
+    margin-bottom: 0;
+  }
+  .tab-label-desktop {
+    display: none;
+  }
+  .tab-label-mobile {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
   }
 
   /* Metrics & Sections */
   .metrics-strip {
-    padding: 28px 0;
+    padding: 24px 0;
   }
   .metrics-grid {
-    gap: 20px 14px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px 14px;
   }
   .metric-item {
-    padding-left: 14px;
+    padding-left: 12px;
   }
   .metric-value {
-    font-size: 1.45rem;
+    font-size: 1.28rem;
+    margin-bottom: 4px;
   }
   .metric-label {
-    font-size: 0.8rem;
+    font-size: 0.76rem;
+    line-height: 1.4;
   }
   .section {
     padding: 56px 0;
@@ -1878,10 +1930,6 @@ html[data-theme="dark"] .mobile-drawer {
     gap: 6px;
     padding: 5px 10px;
   }
-  .metrics-grid {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
 }
 
 @media (max-width: 360px), (max-height: 620px) and (max-width: 600px) {
@@ -1892,32 +1940,32 @@ html[data-theme="dark"] .mobile-drawer {
     font-size: 0.94rem;
   }
   .hero-section {
-    height: 92svh;
-    min-height: 530px;
+    height: 86svh;
+    min-height: 490px;
   }
   .hero-content-wrap {
-    justify-content: center;
-    padding-top: 68px;
-    padding-bottom: 102px;
+    justify-content: flex-end;
+    padding-top: 66px;
+    padding-bottom: 76px;
   }
   .hero-eyebrow {
-    font-size: 0.68rem;
+    font-size: 0.62rem;
     margin-bottom: 8px;
   }
   .hero-title {
-    font-size: 1.42rem;
+    font-size: 1.32rem;
     line-height: 1.15;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
   }
   .hero-subtitle {
-    font-size: 0.84rem;
-    line-height: 1.45;
+    font-size: 0.79rem;
+    line-height: 1.42;
   }
   .hero-controls-bar {
     padding-bottom: 14px;
   }
-  .slider-tab-label {
-    font-size: 0.65rem;
+  .tab-label-mobile {
+    font-size: 0.68rem;
   }
   .mobile-bottom-bar {
     padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
