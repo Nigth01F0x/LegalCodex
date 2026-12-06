@@ -126,14 +126,14 @@ button, input, select, textarea {
 }
 
 .brand-logo-img {
-  width: 40px;
-  height: 40px;
-  padding: 2px;
-  border-radius: 8px;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border-radius: 50%;
   background: #FFFFFF;
-  object-fit: contain;
+  object-fit: cover;
   display: block;
-  box-shadow: 0 2px 10px rgba(6, 16, 31, 0.28);
+  box-shadow: 0 2px 10px rgba(6, 16, 31, 0.32);
 }
 
 .brand-name {
@@ -1686,8 +1686,8 @@ html[data-theme="dark"] .mobile-drawer {
     display: none;
   }
   .brand-logo-img {
-    width: 34px;
-    height: 34px;
+    width: 36px;
+    height: 36px;
   }
   .brand-name {
     font-size: 1.02rem;
