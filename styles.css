@@ -130,10 +130,23 @@ button, input, select, textarea {
   height: 46px;
   padding: 0;
   border-radius: 50%;
-  background: #FFFFFF;
+  background: #0B1D36;
   object-fit: cover;
   display: block;
-  box-shadow: 0 2px 12px rgba(6, 16, 31, 0.34);
+  border: 1.5px solid rgba(200, 162, 83, 0.55);
+  box-shadow:
+    0 0 0 2px rgba(11, 29, 54, 0.85),
+    0 4px 16px rgba(0, 0, 0, 0.55),
+    0 0 16px rgba(200, 162, 83, 0.22);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.brand-link:hover .brand-logo-img {
+  transform: scale(1.04);
+  box-shadow:
+    0 0 0 2px rgba(11, 29, 54, 0.9),
+    0 6px 20px rgba(0, 0, 0, 0.65),
+    0 0 22px rgba(200, 162, 83, 0.38);
 }
 
 .brand-name {
