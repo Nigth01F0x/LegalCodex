@@ -45,6 +45,20 @@
   if (themeToggleBtn) themeToggleBtn.addEventListener('click', toggleTheme);
   if (mobileThemeToggleBtn) mobileThemeToggleBtn.addEventListener('click', toggleTheme);
 
+  // Reflect active logged-in session in header & mobile drawer
+  try {
+    const savedUserRaw = localStorage.getItem('legalcodex-user');
+    const savedToken = localStorage.getItem('legalcodex-jwt');
+    if (savedUserRaw && savedToken) {
+      const u = JSON.parse(savedUserRaw);
+      const shortName = (u.full_name || 'Кабинет').split(/\s+/)[0];
+      const headerAuthBtn = document.getElementById('headerAuthBtn');
+      const mobileAuthBtn = document.getElementById('mobileAuthBtn');
+      if (headerAuthBtn) headerAuthBtn.textContent = `Кабинет · ${shortName}`;
+      if (mobileAuthBtn) mobileAuthBtn.textContent = `Личный кабинет (${shortName})`;
+    }
+  } catch { /* ignore */ }
+
   /* ------------------------------------------------------------------------
      1. MINIMALIST HEADER (Transparent on Scroll) + STICKY MOBILE BOTTOM BAR
      ------------------------------------------------------------------------ */
