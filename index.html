@@ -213,11 +213,27 @@
           <form id="legalMatchForm">
             <div class="match-form-grid">
               <div class="form-field">
-                <label for="categorySelect">Категория права</label>
+                <label for="categorySelect">Отрасль права (все отрасли РФ)</label>
                 <select id="categorySelect" class="form-control">
-                  <option value="all">Все направления MVP</option>
-                  <option value="family">Семейное право</option>
-                  <option value="civil">Гражданское право</option>
+                  <option value="all">Все отрасли права РФ (14 направлений)</option>
+                  <optgroup label="Приоритет закрытого пилота MVP">
+                    <option value="family">Семейное право</option>
+                    <option value="civil">Гражданское право</option>
+                  </optgroup>
+                  <optgroup label="Все отрасли права РФ">
+                    <option value="criminal">Уголовное право</option>
+                    <option value="labor">Трудовое право</option>
+                    <option value="tax">Налоговое право</option>
+                    <option value="administrative">Административное и автоправо</option>
+                    <option value="corporate">Корпоративное право и арбитраж</option>
+                    <option value="bankruptcy">Банкротство и финансы</option>
+                    <option value="land">Земельное и строительное право</option>
+                    <option value="ip_it">Интеллектуальная собственность и IT</option>
+                    <option value="migration">Миграционное право</option>
+                    <option value="military">Военное право</option>
+                    <option value="customs">Таможенное право и ВЭД</option>
+                    <option value="social_med">Медицинское и социальное право</option>
+                  </optgroup>
                 </select>
               </div>
 
@@ -311,10 +327,10 @@
     <section class="section section-subtle" id="practices">
       <div class="container">
         <div class="section-header">
-          <span class="section-kicker">Ключевые направления MVP</span>
-          <h2 class="section-title">Фокус на самых востребованных спорах граждан</h2>
+          <span class="section-kicker">Отрасли права LegalCodex</span>
+          <h2 class="section-title">Фокус пилота MVP и полный каталог отраслей права РФ</h2>
           <p class="section-desc">
-            На этапе закрытого пилота платформа сфокусирована на гражданском и семейном праве, обеспечивая высокую точность подбора и глубину проверки судебной практики.
+            На этапе закрытого пилота приоритет отдан гражданскому и семейному праву, при этом поиск и база данных уже поддерживают все 14 ключевых отраслей права РФ.
           </p>
         </div>
 
@@ -369,6 +385,29 @@
               <li>Брачные договоры</li>
             </ul>
           </article>
+        </div>
+
+        <div class="all-branches-bar" style="margin-top:28px;padding:24px;border-radius:16px;border:1px solid var(--border-subtle,rgba(15,23,42,0.1));background:var(--surface-card,#fff);">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+            <strong style="font-size:1.05rem;">Все 14 отраслей права в поиске Legal Match</strong>
+            <span style="font-size:0.84rem;color:var(--text-muted,#64748B);">Нажмите на отрасль, чтобы перейти к подбору</span>
+          </div>
+          <div id="allBranchesChips" style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" class="algo-pill" data-pick-branch="family" style="cursor:pointer;">Семейное право</button>
+            <button type="button" class="algo-pill" data-pick-branch="civil" style="cursor:pointer;">Гражданское право</button>
+            <button type="button" class="algo-pill" data-pick-branch="criminal" style="cursor:pointer;">Уголовное право</button>
+            <button type="button" class="algo-pill" data-pick-branch="labor" style="cursor:pointer;">Трудовое право</button>
+            <button type="button" class="algo-pill" data-pick-branch="tax" style="cursor:pointer;">Налоговое право</button>
+            <button type="button" class="algo-pill" data-pick-branch="administrative" style="cursor:pointer;">Административное и автоправо</button>
+            <button type="button" class="algo-pill" data-pick-branch="corporate" style="cursor:pointer;">Корпоративное и арбитраж</button>
+            <button type="button" class="algo-pill" data-pick-branch="bankruptcy" style="cursor:pointer;">Банкротство и финансы</button>
+            <button type="button" class="algo-pill" data-pick-branch="land" style="cursor:pointer;">Земельное и строительство</button>
+            <button type="button" class="algo-pill" data-pick-branch="ip_it" style="cursor:pointer;">Интеллектуальная собственность и IT</button>
+            <button type="button" class="algo-pill" data-pick-branch="migration" style="cursor:pointer;">Миграционное право</button>
+            <button type="button" class="algo-pill" data-pick-branch="military" style="cursor:pointer;">Военное право</button>
+            <button type="button" class="algo-pill" data-pick-branch="customs" style="cursor:pointer;">Таможенное право и ВЭД</button>
+            <button type="button" class="algo-pill" data-pick-branch="social_med" style="cursor:pointer;">Медицинское и социальное право</button>
+          </div>
         </div>
       </div>
     </section>
