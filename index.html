@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2.3">
 </head>
 <body>
 
@@ -210,12 +210,19 @@
         </div>
 
         <div class="match-card">
+          <div class="match-card-status-row">
+            <span class="match-live-pill" id="matchLivePill">
+              <span class="match-live-dot"></span>
+              <span id="matchLiveText">Подключение к реестру LegalCodex...</span>
+            </span>
+            <span class="match-counter-pill" id="matchCounterPill">14 отраслей права РФ</span>
+          </div>
           <form id="legalMatchForm">
             <div class="match-form-grid">
               <div class="form-field">
                 <label for="categorySelect">Отрасль права (все отрасли РФ)</label>
                 <select id="categorySelect" class="form-control">
-                  <option value="all">Все отрасли права РФ (14 направлений)</option>
+                  <option value="all">Все 14 отраслей права РФ</option>
                   <optgroup label="Приоритет закрытого пилота MVP">
                     <option value="family">Семейное право</option>
                     <option value="civil">Гражданское право</option>
@@ -247,11 +254,21 @@
               <div class="form-field">
                 <label for="regionSelect">Субъект РФ / Город</label>
                 <select id="regionSelect" class="form-control">
-                  <option value="all">Вся Россия</option>
-                  <option value="Москва">Москва и МО</option>
+                  <option value="all">Вся Россия (14 субъектов)</option>
+                  <option value="Москва">Москва</option>
+                  <option value="Московская область">Московская область</option>
                   <option value="Санкт-Петербург">Санкт-Петербург</option>
                   <option value="Краснодарский край">Краснодарский край</option>
-                  <option value="Свердловская область">Екатеринбург</option>
+                  <option value="Свердловская область">Свердловская область (Екатеринбург)</option>
+                  <option value="Брянская область">Брянская область</option>
+                  <option value="Республика Татарстан">Республика Татарстан (Казань)</option>
+                  <option value="Новосибирская область">Новосибирская область</option>
+                  <option value="Нижегородская область">Нижегородская область</option>
+                  <option value="Ростовская область">Ростовская область</option>
+                  <option value="Самарская область">Самарская область</option>
+                  <option value="Воронежская область">Воронежская область</option>
+                  <option value="Челябинская область">Челябинская область</option>
+                  <option value="Приморский край">Приморский край (Владивосток)</option>
                 </select>
               </div>
 
@@ -317,6 +334,10 @@
 
         <div class="lawyers-grid" id="lawyersGrid">
           <!-- Rendered dynamically by app.js -->
+        </div>
+
+        <div class="lawyers-more-wrap" id="lawyersMoreWrap" style="display:none;">
+          <button type="button" class="btn btn-outline-navy btn-lg" id="showAllLawyersBtn">Показать всех специалистов</button>
         </div>
       </div>
     </section>
@@ -387,26 +408,26 @@
           </article>
         </div>
 
-        <div class="all-branches-bar" style="margin-top:28px;padding:24px;border-radius:16px;border:1px solid var(--border-subtle,rgba(15,23,42,0.1));background:var(--surface-card,#fff);">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
-            <strong style="font-size:1.05rem;">Все 14 отраслей права в поиске Legal Match</strong>
-            <span style="font-size:0.84rem;color:var(--text-muted,#64748B);">Нажмите на отрасль, чтобы перейти к подбору</span>
+        <div class="all-branches-bar">
+          <div class="all-branches-head">
+            <strong>Все 14 отраслей права в поиске Legal Match</strong>
+            <span>Нажмите на отрасль, чтобы мгновенно отфильтровать специалистов</span>
           </div>
-          <div id="allBranchesChips" style="display:flex;flex-wrap:wrap;gap:8px;">
-            <button type="button" class="algo-pill" data-pick-branch="family" style="cursor:pointer;">Семейное право</button>
-            <button type="button" class="algo-pill" data-pick-branch="civil" style="cursor:pointer;">Гражданское право</button>
-            <button type="button" class="algo-pill" data-pick-branch="criminal" style="cursor:pointer;">Уголовное право</button>
-            <button type="button" class="algo-pill" data-pick-branch="labor" style="cursor:pointer;">Трудовое право</button>
-            <button type="button" class="algo-pill" data-pick-branch="tax" style="cursor:pointer;">Налоговое право</button>
-            <button type="button" class="algo-pill" data-pick-branch="administrative" style="cursor:pointer;">Административное и автоправо</button>
-            <button type="button" class="algo-pill" data-pick-branch="corporate" style="cursor:pointer;">Корпоративное и арбитраж</button>
-            <button type="button" class="algo-pill" data-pick-branch="bankruptcy" style="cursor:pointer;">Банкротство и финансы</button>
-            <button type="button" class="algo-pill" data-pick-branch="land" style="cursor:pointer;">Земельное и строительство</button>
-            <button type="button" class="algo-pill" data-pick-branch="ip_it" style="cursor:pointer;">Интеллектуальная собственность и IT</button>
-            <button type="button" class="algo-pill" data-pick-branch="migration" style="cursor:pointer;">Миграционное право</button>
-            <button type="button" class="algo-pill" data-pick-branch="military" style="cursor:pointer;">Военное право</button>
-            <button type="button" class="algo-pill" data-pick-branch="customs" style="cursor:pointer;">Таможенное право и ВЭД</button>
-            <button type="button" class="algo-pill" data-pick-branch="social_med" style="cursor:pointer;">Медицинское и социальное право</button>
+          <div id="allBranchesChips" class="all-branches-chips">
+            <button type="button" class="branch-chip" data-pick-branch="family">Семейное право</button>
+            <button type="button" class="branch-chip" data-pick-branch="civil">Гражданское право</button>
+            <button type="button" class="branch-chip" data-pick-branch="criminal">Уголовное право</button>
+            <button type="button" class="branch-chip" data-pick-branch="labor">Трудовое право</button>
+            <button type="button" class="branch-chip" data-pick-branch="tax">Налоговое право</button>
+            <button type="button" class="branch-chip" data-pick-branch="administrative">Административное и автоправо</button>
+            <button type="button" class="branch-chip" data-pick-branch="corporate">Корпоративное и арбитраж</button>
+            <button type="button" class="branch-chip" data-pick-branch="bankruptcy">Банкротство и финансы</button>
+            <button type="button" class="branch-chip" data-pick-branch="land">Земельное и строительство</button>
+            <button type="button" class="branch-chip" data-pick-branch="ip_it">Интеллектуальная собственность и IT</button>
+            <button type="button" class="branch-chip" data-pick-branch="migration">Миграционное право</button>
+            <button type="button" class="branch-chip" data-pick-branch="military">Военное право</button>
+            <button type="button" class="branch-chip" data-pick-branch="customs">Таможенное право и ВЭД</button>
+            <button type="button" class="branch-chip" data-pick-branch="social_med">Медицинское и социальное право</button>
           </div>
         </div>
       </div>
@@ -685,8 +706,16 @@
 
       <div class="toast-success" id="modalSuccess">
         <strong>Заявка успешно зарегистрирована!</strong><br>
-        В рамках пилотного запуска уведомление направлено в личный кабинет. Мы свяжемся с вами в рабочее время.
+        <span id="modalSuccessText">В рамках пилотного запуска уведомление направлено в личный кабинет. Мы свяжемся с вами в рабочее время.</span>
       </div>
+    </div>
+  </div>
+
+  <!-- PUBLIC LEGAL ID PROFILE DOSSIER MODAL (TZ №1 §6) -->
+  <div class="modal-backdrop" id="profileModal" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-wide" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+      <button type="button" class="modal-close" id="closeProfileModalBtn" aria-label="Закрыть">&times;</button>
+      <div id="profileModalBody"></div>
     </div>
   </div>
 
@@ -696,6 +725,6 @@
     <button type="button" class="btn btn-ghost-light mobile-bar-btn" data-open-modal="lawyer">Для юристов</button>
   </div>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=2.3"></script>
 </body>
 </html>
