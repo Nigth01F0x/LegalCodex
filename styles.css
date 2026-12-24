@@ -701,6 +701,143 @@ html[data-theme="dark"] .theme-toggle-btn .icon-moon {
   box-shadow: var(--shadow-md);
 }
 
+.match-card-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.match-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.match-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #F59E0B;
+}
+
+.match-live-pill.is-live .match-live-dot {
+  background: #10B981;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.55);
+}
+
+.match-counter-pill {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--navy-900);
+  background: var(--gold-100);
+  border: 1px solid rgba(200, 162, 83, 0.4);
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.lawyers-more-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 32px;
+}
+
+.lawyer-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.all-branches-bar {
+  margin-top: 28px;
+  padding: 24px 28px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-light);
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+}
+
+.all-branches-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.all-branches-head strong {
+  font-size: 1.05rem;
+  color: var(--navy-900);
+}
+
+.all-branches-head span {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.all-branches-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.branch-chip {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: var(--bg-subtle);
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-light);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.branch-chip:hover,
+.branch-chip.is-selected {
+  background: var(--navy-900);
+  color: var(--white);
+  border-color: var(--navy-900);
+  transform: translateY(-1px);
+}
+
+.modal-dialog-wide {
+  max-width: 680px;
+  max-height: 88vh;
+  overflow-y: auto;
+}
+
+.dossier-section {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-light);
+}
+
+.dossier-section h4 {
+  font-size: 0.88rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--gold-600);
+  margin-bottom: 8px;
+}
+
+.dossier-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
 .match-form-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -730,6 +867,13 @@ html[data-theme="dark"] .theme-toggle-btn .icon-moon {
   color: var(--text-main);
   background: var(--white);
   transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+select.form-control {
+  height: 46px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .form-control:focus {
@@ -1985,6 +2129,7 @@ html[data-theme="dark"] .mobile-drawer {
    13. DARK / BLACK THEME (html[data-theme="dark"])
    ========================================================================== */
 html[data-theme="dark"] {
+  color-scheme: dark;
   --bg-page-dark: #07090D;
   --bg-subtle-dark: #0D1117;
   --bg-card-dark: #121720;
@@ -2068,6 +2213,7 @@ html[data-theme="dark"] .section-dark {
 html[data-theme="dark"] .match-card,
 html[data-theme="dark"] .lawyer-card,
 html[data-theme="dark"] .practice-panel,
+html[data-theme="dark"] .all-branches-bar,
 html[data-theme="dark"] .step-card,
 html[data-theme="dark"] .faq-item,
 html[data-theme="dark"] .modal-dialog,
@@ -2075,6 +2221,51 @@ html[data-theme="dark"] .empty-match-state {
   background: var(--bg-card-dark);
   border-color: var(--border-dark);
   box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+}
+
+html[data-theme="dark"] .all-branches-head strong {
+  color: var(--text-dark-main);
+}
+
+html[data-theme="dark"] .all-branches-head span,
+html[data-theme="dark"] .match-live-pill,
+html[data-theme="dark"] .dossier-list {
+  color: var(--text-dark-sec);
+}
+
+html[data-theme="dark"] .match-card-status-row,
+html[data-theme="dark"] .dossier-section {
+  border-color: var(--border-dark);
+}
+
+html[data-theme="dark"] .match-counter-pill {
+  background: rgba(200, 162, 83, 0.14);
+  border-color: rgba(200, 162, 83, 0.4);
+  color: var(--gold-400);
+}
+
+html[data-theme="dark"] .all-branches-chips .branch-chip,
+html[data-theme="dark"] .branch-chip {
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--bg-elevated-dark);
+  border-color: #2A3548;
+  color: var(--text-dark-main);
+}
+
+html[data-theme="dark"] .all-branches-chips .branch-chip:hover,
+html[data-theme="dark"] .all-branches-chips .branch-chip.is-selected,
+html[data-theme="dark"] .branch-chip:hover,
+html[data-theme="dark"] .branch-chip.is-selected {
+  background: var(--gold-500);
+  border-color: var(--gold-500);
+  color: #07090D;
+}
+
+html[data-theme="dark"] select.form-control option,
+html[data-theme="dark"] select.form-control optgroup {
+  background: #171E2B;
+  color: #F3F6FA;
 }
 
 html[data-theme="dark"] .lawyer-card:hover,
