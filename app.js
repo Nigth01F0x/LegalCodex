@@ -10,10 +10,11 @@
 (function () {
   'use strict';
 
-  const IS_LOCAL_API = ['127.0.0.1', 'localhost'].includes(window.location.hostname);
-  const API_BASE = window.location.port === '8000'
-    ? ''
-    : (IS_LOCAL_API ? 'http://127.0.0.1:8000' : '');
+  const IS_STATIC_GHPAGES = window.location.hostname.endsWith('.github.io') || window.location.protocol === 'file:';
+  const IS_LOCAL_API = !IS_STATIC_GHPAGES;
+  const API_BASE = (['127.0.0.1', 'localhost'].includes(window.location.hostname) && window.location.port !== '8000')
+    ? 'http://127.0.0.1:8000'
+    : '';
 
   /* Strict HTML escaping helper (BUG-06 fix: prevents Stored XSS on public directory) */
   function escapeHtml(value) {
