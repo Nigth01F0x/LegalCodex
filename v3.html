@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#071324">
+  <title>LegalCodex — Реестр верифицированных адвокатов и правовых советников РФ</title>
+  <meta name="description" content="LegalCodex Private Advisory: независимая аккредитация квалификации Legal ID и точный подбор правовых советников по 14 отраслям российского права.">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="v3.css?v=2.2">
+</head>
+<body data-default-theme="light">
+
+  <!-- 1. SWISS PRIVATE-BANKING MASTHEAD -->
+  <header class="obs-header" id="obsHeader">
+    <div class="pb-container pb-header-inner">
+      <a href="#top" class="pb-brand" aria-label="LegalCodex">
+        <img src="assets/logo.svg" alt="LegalCodex">
+        <div class="pb-brand-title">
+          <span class="pb-brand-serif">LEGAL<span>CODEX</span></span>
+          <span class="pb-brand-sub">Sovereign Legal Registry</span>
+        </div>
+      </a>
+
+      <nav class="pb-nav" aria-label="Навигация">
+        <a href="#match">Реестр</a>
+        <a href="#verification">Кодекс Legal ID</a>
+        <a href="#guarantees">Гарантии</a>
+        <a href="#chambers">Для адвокатов</a>
+      </nav>
+
+      <div class="pb-header-right">
+        <span class="pb-db-pill" id="obsDbText">PostgreSQL 16 · РФ</span>
+        <button type="button" class="pb-icon-btn" id="obsThemeBtn" aria-label="Сменить освещение" title="Платина / Полночь">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <a href="cabinet.html" class="pb-btn-header">Личный кабинет</a>
+        <button type="button" class="pb-icon-btn pb-burger" id="obsBurgerBtn" aria-label="Меню" aria-expanded="false">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="obs-mobile-drawer" id="obsMobileDrawer">
+    <nav class="pb-mobile-links">
+      <a href="#match">Реестр и подбор</a>
+      <a href="#verification">Кодекс верификации</a>
+      <a href="#guarantees">Институциональные гарантии</a>
+      <a href="#chambers">Аккредитация адвокатов</a>
+      <a href="cabinet.html">Войти в личный кабинет</a>
+    </nav>
+  </div>
+
+  <!-- 2. ARCHITECTURAL PRIVATE-BANKING HERO -->
+  <main id="top">
+    <section class="pb-hero">
+      <div class="pb-container">
+        <div class="pb-hero-frame">
+          <div class="pb-hero-copy">
+            <div>
+              <div class="pb-kicker">Российская Федерация · Стандарт Legal ID</div>
+              <h1>Частный стандарт доверия в выборе правового советника</h1>
+              <p class="pb-hero-desc">
+                Документальная аккредитация адвокатов и юристов по пяти государственным и профессиональным контурам. Подбор специалистов строго по доказанному судебному опыту без коммерческих рейтингов.
+              </p>
+              <div class="pb-hero-actions">
+                <a href="#match" class="pb-btn-gold">Перейти к подбору советника</a>
+                <button type="button" class="pb-btn-header" style="padding:13px 22px;" data-hero-dossier="belov-viktor-nikolaevich">Образец паспорта Legal ID</button>
+              </div>
+            </div>
+
+            <div class="pb-charter-grid">
+              <div>
+                <div class="pb-charter-num">V контуров</div>
+                <div class="pb-charter-txt">Ручная проверка диплома, реестра Минюста и судебных актов</div>
+              </div>
+              <div>
+                <div class="pb-charter-num">XIV отраслей</div>
+                <div class="pb-charter-txt">Федеральный охват ключевых практик российского права</div>
+              </div>
+              <div>
+                <div class="pb-charter-num">152-ФЗ</div>
+                <div class="pb-charter-txt">Суверенный контур данных и неизменяемый аудит решений</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pb-hero-media">
+            <img src="assets/hero-moscow-office.jpg" alt="Штаб-квартира LegalCodex в Москве">
+            <div class="pb-hero-seal">
+              <div class="pb-hero-seal-top">Принцип академической и цеховой чистоты</div>
+              <div class="pb-hero-seal-main">Позицию в выдаче невозможно приобрести за плату — её определяет исключительно подтверждённая практика.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ADVISORY SEARCH DESK & VERIFIED REGISTRY -->
+    <section class="pb-section" id="match">
+      <div class="pb-container">
+        <div class="pb-head">
+          <div>
+            <div class="pb-kicker" style="color:var(--pb-bronze);">Индекс соответствия Legal Match (0–100)</div>
+            <h2>Реестр аккредитованных специалистов права</h2>
+            <p id="obsConsoleStatus">
+              Укажите отрасль права и юрисдикцию спора для расчёта персонального индекса релевантности каждого специалиста.
+            </p>
+          </div>
+          <button type="button" class="pb-btn-outline" id="obsResetBtn" style="display:none;">Сбросить фильтр</button>
+        </div>
+
+        <div class="pb-desk">
+          <div class="obs-branch-ribbon" id="obsBranchRibbon" role="tablist" aria-label="Отрасли права"></div>
+
+          <form id="obsMatchForm">
+            <div class="pb-form-grid">
+              <div class="pb-field">
+                <label for="categorySelect">Отрасль права</label>
+                <select id="categorySelect" class="pb-input">
+                  <option value="all">Все 14 отраслей права</option>
+                  <optgroup label="Приоритет закрытого пилота">
+                    <option value="family">Семейное право</option>
+                    <option value="civil">Гражданское право</option>
+                  </optgroup>
+                  <optgroup label="Федеральный классификатор">
+                    <option value="criminal">Уголовное право</option>
+                    <option value="labor">Трудовое право</option>
+                    <option value="tax">Налоговое право</option>
+                    <option value="administrative">Административное и автоправо</option>
+                    <option value="corporate">Корпоративное право и арбитраж</option>
+                    <option value="bankruptcy">Банкротство и финансы</option>
+                    <option value="land">Земельное и строительное право</option>
+                    <option value="ip_it">Интеллектуальная собственность и IT</option>
+                    <option value="migration">Миграционное право</option>
+                    <option value="military">Военное право</option>
+                    <option value="customs">Таможенное право и ВЭД</option>
+                    <option value="social_med">Медицинское и социальное право</option>
+                  </optgroup>
+                </select>
+              </div>
+
+              <div class="pb-field">
+                <label for="subcategorySelect">Предметная специализация</label>
+                <select id="subcategorySelect" class="pb-input">
+                  <option value="all">Все специализации</option>
+                </select>
+              </div>
+
+              <div class="pb-field">
+                <label for="regionSelect">Субъект Федерации</label>
+                <select id="regionSelect" class="pb-input">
+                  <option value="all">Вся Россия (14 субъектов)</option>
+                  <option value="Москва">Москва</option>
+                  <option value="Московская область">Московская область</option>
+                  <option value="Санкт-Петербург">Санкт-Петербург</option>
+                  <option value="Краснодарский край">Краснодарский край</option>
+                  <option value="Свердловская область">Свердловская область (Екатеринбург)</option>
+                  <option value="Брянская область">Брянская область</option>
+                  <option value="Республика Татарстан">Республика Татарстан (Казань)</option>
+                  <option value="Новосибирская область">Новосибирская область</option>
+                  <option value="Нижегородская область">Нижегородская область</option>
+                  <option value="Ростовская область">Ростовская область</option>
+                  <option value="Самарская область">Самарская область</option>
+                  <option value="Воронежская область">Воронежская область</option>
+                  <option value="Челябинская область">Челябинская область</option>
+                  <option value="Приморский край">Приморский край (Владивосток)</option>
+                </select>
+              </div>
+
+              <div class="pb-field">
+                <label for="formatSelect">Формат приёма</label>
+                <select id="formatSelect" class="pb-input">
+                  <option value="all">Очно или дистанционно</option>
+                  <option value="remote">Дистанционно (вся РФ)</option>
+                  <option value="office">Очный приём в бюро</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="pb-query-bar">
+              <div class="pb-field">
+                <label for="problemInput">Краткое изложение обстоятельства дела (без персональных данных третьих лиц)</label>
+                <input type="text" id="problemInput" class="pb-input" placeholder="Например: арбитражный спор между участниками ООО, налоговая проверка или раздел наследственного имущества">
+              </div>
+              <button type="submit" class="pb-btn-primary" style="height:46px;">Сформировать выборку</button>
+            </div>
+
+            <div class="pb-Desk-foot">
+              <span>Веса формулы: <strong>35%</strong> предмет дела · <strong>30%</strong> судебные акты · <strong>20%</strong> диплом и реестр · <strong>15%</strong> юрисдикция и готовность</span>
+              <span id="obsConsoleCount">Реестр PostgreSQL 16</span>
+            </div>
+          </form>
+        </div>
+
+        <div class="pb-summary-row">
+          <span id="obsSummaryText">Загрузка аккредитованных специалистов...</span>
+        </div>
+
+        <div class="obs-cards-grid" id="obsCardsGrid"></div>
+
+        <div style="margin-top:32px;text-align:center;" id="obsMoreWrap" style="display:none;">
+          <button type="button" class="pb-btn-outline" id="obsShowAllBtn">Показать полный реестр специалистов</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SWISS 5-PILLAR VERIFICATION CODEX -->
+    <section class="pb-section pb-section-stone" id="verification">
+      <div class="pb-container pb-pillars-split">
+        <div class="pb-archive-photo">
+          <img src="assets/hero-legal-codex.jpg" alt="Документальная проверка юридической квалификации Legal ID">
+        </div>
+
+        <div>
+          <div class="pb-kicker" style="color:var(--pb-bronze);">Протокол аккредитации Legal ID</div>
+          <h2 style="font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(2.1rem,3.2vw,2.95rem);font-weight:600;line-height:1.08;margin-bottom:16px;">
+            Пятиступенчатая документальная сверка каждого профиля
+          </h2>
+          <p style="color:var(--pb-ink-sec);max-width:56ch;margin-bottom:32px;">
+            Статус верифицированного советника присваивается только после раздельной проверки документов модератором с фиксацией основания в неизменяемом журнале базы данных.
+          </p>
+
+          <div class="pb-ledger-table">
+            <div class="pb-ledger-item">
+              <div class="pb-roman">I.</div>
+              <h3>Идентификация личности</h3>
+              <p>Проверка подлинности личности владельца кабинета в закрытом хранилище с последующим физическим уничтожением копии документа.</p>
+            </div>
+            <div class="pb-ledger-item">
+              <div class="pb-roman">II.</div>
+              <h3>Академический ценз</h3>
+              <p>Верификация диплома государственного образца о высшем юридическом образовании, квалификации и года окончания ВУЗа.</p>
+            </div>
+            <div class="pb-ledger-item">
+              <div class="pb-roman">III.</div>
+              <h3>Реестр Минюста России</h3>
+              <p>Сверка действующего статуса адвоката, регистрационного номера и принадлежности к адвокатской палате субъекта РФ.</p>
+            </div>
+            <div class="pb-ledger-item">
+              <div class="pb-roman">IV.</div>
+              <h3>Непрерывный стаж</h3>
+              <p>Подтверждение профессионального стажа в адвокатских образованиях, консалтинговых практиках и юридических департаментах.</p>
+            </div>
+            <div class="pb-ledger-item">
+              <div class="pb-roman">V.</div>
+              <h3>Судебный послужной список</h3>
+              <p>Анализ обезличенных судебных актов, подтверждающих личное ведение дел соответствующей категории с соблюдением адвокатской тайны.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. INSTITUTIONAL GUARANTEES (DARK MIDNIGHT BAND) -->
+    <section class="pb-section pb-section-navy" id="guarantees">
+      <div class="pb-container">
+        <div style="margin-bottom:44px;">
+          <div class="pb-kicker">Институциональный стандарт</div>
+          <h2 style="font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(2.1rem,3.2vw,2.95rem);font-weight:600;color:#FFFFFF;">
+            Конфиденциальность доверителя и чистота алгоритма
+          </h2>
+        </div>
+
+        <div class="pb-guarantees">
+          <article class="pb-guarantee-cell">
+            <h3>Суверенная юрисдикция 152-ФЗ</h3>
+            <p>Обработка сведений строится на принципе минимизации данных, раздельном согласии субъекта, двухфакторной защите TOTP и контроле активных сессий.</p>
+          </article>
+          <article class="pb-guarantee-cell">
+            <h3>Прямой мандат без посредников</h3>
+            <p>Платформа исключает биржевую перепродажу контактов в колл-центры. Ваш запрос поступает исключительно выбранному вами советнику.</p>
+          </article>
+          <article class="pb-guarantee-cell">
+            <h3>Неизменяемость аудита СУБД</h3>
+            <p>История модерации и журнал безопасности защищены на уровне триггеров PostgreSQL 16 от любого редактирования или удаления записей.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ADVOCATES & SENIOR PARTNERS ACCREDITATION -->
+    <section class="pb-section" id="chambers">
+      <div class="pb-container">
+        <div class="pb-chambers-box">
+          <div>
+            <div class="pb-kicker" style="color:var(--pb-bronze);">Для адвокатских бюро и практикующих юристов</div>
+            <h2>Вступите в закрытый пилотный реестр LegalCodex</h2>
+            <p style="color:var(--pb-ink-sec);max-width:58ch;">
+              Подтвердите академический и судебный опыт, получите персональную страницу паспорта Legal ID и принимайте профильные обращения доверителей без рекламных торгов.
+            </p>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:10px;">
+            <button type="button" class="pb-btn-primary" data-open-pilot="lawyer">Подать ходатайство об аккредитации</button>
+            <span style="font-size:0.78rem;color:var(--pb-ink-muted);">Срок рассмотрения досье: до 2 рабочих дней</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. FOOTER -->
+  <footer class="pb-footer">
+    <div class="pb-container">
+      <div class="pb-footer-grid">
+        <div>
+          <div class="pb-brand" style="margin-bottom:14px;">
+            <img src="assets/logo.svg" alt="LegalCodex">
+            <div class="pb-brand-title">
+              <span class="pb-brand-serif">LEGAL<span>CODEX</span></span>
+              <span class="pb-brand-sub">Sovereign Legal Registry</span>
+            </div>
+          </div>
+          <p style="max-width:36ch;line-height:1.6;">
+            Российская платформа верификации юридической квалификации Legal ID и аналитического подбора правовых советников Legal Match.
+          </p>
+        </div>
+        <div>
+          <h4>Реестр</h4>
+          <ul>
+            <li><a href="#match">Подбор советника</a></li>
+            <li><a href="#verification">Пять ступеней Legal ID</a></li>
+            <li><a href="cabinet.html">Вход в личный кабинет</a></li>
+            <li><a href="/sitemap.xml">Карта профилей (XML)</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Концепты оформления</h4>
+          <ul>
+            <li><a href="index.html">Вариант 1 · Классический</a></li>
+            <li><a href="v2.html">Вариант 2 · Obsidian Tech</a></li>
+            <li><a href="v3.html">Вариант 3 · Private Banking</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Представительство</h4>
+          <ul>
+            <li>Москва, Пресненская наб., 12</li>
+            <li>Пн–Пт: 09:00 – 19:00 МСК</li>
+            <li><a href="mailto:info@legalcodex.ru">info@legalcodex.ru</a></li>
+            <li>ООО «LEGALCODEX» · РФ</li>
+          </ul>
+        </div>
+      </div>
+      <div style="padding-top:24px;font-size:0.78rem;line-height:1.6;">
+        © 2026 ООО «LEGALCODEX». Проверка LegalCodex является независимой сверкой достоверности представленных сведений и не заменяет государственные реестры. Платформа не гарантирует исход судебного дела.
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING 1-CLICK DESIGN VARIANT SWITCHER -->
+  <nav class="lc-design-dock" aria-label="Переключатель концептов дизайна">
+    <a href="index.html">V1 · Классика</a>
+    <a href="v2.html">V2 · Obsidian Tech</a>
+    <a href="v3.html" class="is-current">V3 · Private Banking</a>
+  </nav>
+
+  <!-- INQUIRY / PILOT MODAL -->
+  <div class="obs-modal-backdrop" id="obsActionModal" aria-hidden="true">
+    <div class="obs-modal" role="dialog" aria-modal="true" aria-labelledby="obsModalTitle">
+      <button type="button" class="obs-modal-close" id="obsCloseActionBtn" aria-label="Закрыть">&times;</button>
+      <h3 id="obsModalTitle">Обращение к советнику</h3>
+      <p class="obs-modal-sub" id="obsModalSub">Конфиденциальный прямой запрос выбранному специалисту.</p>
+
+      <form class="obs-form" id="obsActionForm">
+        <input type="hidden" id="obsModalMode" value="client">
+        <div class="pb-field">
+          <label for="obsInputName">Ваше имя / ФИО</label>
+          <input type="text" id="obsInputName" class="pb-input" required placeholder="Александр Петров">
+        </div>
+        <div class="pb-field">
+          <label for="obsInputContact">Телефон или электронная почта</label>
+          <input type="text" id="obsInputContact" class="pb-input" required placeholder="+7 (999) 000-00-00 или e-mail">
+        </div>
+        <div class="pb-field">
+          <label for="obsInputNote" id="obsNoteLabel">Краткое описание вопроса (без паспортных данных)</label>
+          <textarea id="obsInputNote" class="pb-input obs-textarea" rows="3" placeholder="Изложите предмет вопроса в 1–2 предложениях"></textarea>
+        </div>
+
+        <label class="obs-checkbox">
+          <input type="checkbox" required>
+          <span>Даю отдельное согласие на обработку персональных данных в соответствии с Федеральным законом № 152-ФЗ.</span>
+        </label>
+        <label class="obs-checkbox">
+          <input type="checkbox" required>
+          <span id="obsSecondConsent">Принимаю Пользовательское соглашение и даю согласие на передачу обращения выбранному специалисту.</span>
+        </label>
+
+        <button type="submit" class="pb-btn-primary" id="obsSubmitBtn">Направить обращение</button>
+      </form>
+      <div id="obsSuccessBox" style="display:none;padding:16px;background:var(--pb-canvas);border-left:3px solid var(--pb-bronze);font-size:0.88rem;"></div>
+    </div>
+  </div>
+
+  <!-- DOSSIER MODAL -->
+  <div class="obs-modal-backdrop" id="obsDossierModal" aria-hidden="true">
+    <div class="obs-modal obs-modal-wide" role="dialog" aria-modal="true" aria-labelledby="obsDossierTitle">
+      <button type="button" class="obs-modal-close" id="obsCloseDossierBtn" aria-label="Закрыть">&times;</button>
+      <div id="obsDossierBody"></div>
+    </div>
+  </div>
+
+  <script src="v2.js?v=2.0"></script>
+</body>
+</html>
