@@ -2396,3 +2396,55 @@ html[data-theme="dark"] .site-footer {
     transition: none !important;
   }
 }
+
+/* Floating 1-click Design Variant Switcher Dock */
+.lc-design-dock {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 950;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 999px;
+  background: rgba(8, 16, 30, 0.92);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(200, 162, 83, 0.5);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5);
+}
+
+.lc-design-dock a {
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #B4C0D3;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.lc-design-dock a:hover {
+  color: #FFFFFF;
+}
+
+.lc-design-dock a.is-current {
+  background: linear-gradient(135deg, #E8D29F 0%, #C8A253 100%);
+  color: #07101E;
+}
+
+@media (max-width: 768px) {
+  .lc-design-dock {
+    bottom: 74px;
+    gap: 2px;
+    padding: 4px;
+    max-width: calc(100vw - 16px);
+  }
+
+  .lc-design-dock a {
+    padding: 6px 9px;
+    font-size: 0.68rem;
+  }
+}
