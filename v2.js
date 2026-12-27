@@ -80,6 +80,120 @@
     });
   }
 
+  try {
+    const savedUserRaw = localStorage.getItem('legalcodex-user');
+    const savedToken = localStorage.getItem('legalcodex-jwt');
+    if (savedUserRaw && savedToken) {
+      const u = JSON.parse(savedUserRaw);
+      const shortName = (u.full_name || 'Кабинет').split(/\s+/)[0];
+      const hAuth = document.getElementById('pbHeaderAuthBtn');
+      const mAuth = document.getElementById('pbMobileAuthBtn');
+      if (hAuth) hAuth.textContent = `Кабинет · ${shortName}`;
+      if (mAuth) mAuth.textContent = `Личный кабинет (${shortName})`;
+    }
+  } catch { /* ignore */ }
+
+  /* ------------------------------------------------------------------------
+     1B. FULL-BLEED HERO SLIDER (Single rAF clock — smooth progress, zero freeze)
+     ------------------------------------------------------------------------ */
+  const heroSection = document.getElementById('heroSection');
+  const heroSlides = Array.from(document.querySelectorAll('.hero-slide'));
+  const sliderTabs = Array.from(document.querySelectorAll('.slider-tab'));
+  const sliderTabFills = sliderTabs.map((tab) => tab.querySelector('.slider-tab-fill'));
+
+  if (heroSlides.length && sliderTabs.length) {
+    let currentSlide = 0;
+    let slideStartTime = performance.now();
+    const SLIDE_DURATION = 6500;
+
+    const goToSlide = (index) => {
+      const total = heroSlides.length;
+      currentSlide = (index + total) % total;
+      slideStartTime = performance.now();
+
+      heroSlides.forEach((slide, idx) => slide.classList.toggle('is-active', idx === currentSlide));
+      sliderTabs.forEach((tab, idx) => {
+        const active = idx === currentSlide;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        if (sliderTabFills[idx]) sliderTabFills[idx].style.transform = 'scaleX(0)';
+      });
+    };
+
+    const tickSlider = (now) => {
+      const elapsed = now - slideStartTime;
+      const progress = Math.min(Math.max(elapsed / SLIDE_DURATION, 0), 1);
+      if (sliderTabFills[currentSlide]) {
+        sliderTabFills[currentSlide].style.transform = `scaleX(${progress})`;
+      }
+      if (progress >= 1) goToSlide(currentSlide + 1);
+      requestAnimationFrame(tickSlider);
+    };
+
+    sliderTabs.forEach((tab) => {
+      tab.addEventListener('click', () => goToSlide(Number(tab.dataset.target) || 0));
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) slideStartTime = performance.now();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      const tag = e.target && e.target.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (e.key === 'ArrowRight') goToSlide(currentSlide + 1);
+      if (e.key === 'ArrowLeft') goToSlide(currentSlide - 1);
+    });
+
+    if (heroSection) {
+      let touchStartX = 0;
+      heroSection.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+      heroSection.addEventListener('touchend', (e) => {
+        const diff = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(diff) > 50) goToSlide(diff < 0 ? currentSlide + 1 : currentSlide - 1);
+      }, { passive: true });
+    }
+
+    goToSlide(0);
+    requestAnimationFrame(tickSlider);
+  }
+
+  /* ------------------------------------------------------------------------
+     1C. SMOOTH SCROLL-REVEAL ENGINE (For V3 .pb-reveal & rendered cards)
+     ------------------------------------------------------------------------ */
+  const pbRevealItems = document.querySelectorAll('.pb-reveal');
+  const hasScrollRevealPage = pbRevealItems.length > 0;
+  let luxRevealObserver = null;
+
+  function observeLuxuryNodes(nodes, instant) {
+    if (!hasScrollRevealPage) return;
+    Array.from(nodes).forEach((el, idx) => {
+      el.classList.add('reveal-on-scroll');
+      el.style.setProperty('--reveal-delay', `${Math.min(idx % 4, 3) * 65}ms`);
+      if (instant || !luxRevealObserver) {
+        requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('is-visible')));
+      } else {
+        luxRevealObserver.observe(el);
+      }
+    });
+  }
+
+  if (hasScrollRevealPage && 'IntersectionObserver' in window) {
+    luxRevealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          luxRevealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.06, rootMargin: '0px 0px -24px 0px' });
+    observeLuxuryNodes(pbRevealItems, false);
+  } else if (hasScrollRevealPage) {
+    pbRevealItems.forEach((el) => el.classList.add('is-visible'));
+  }
+
   /* ------------------------------------------------------------------------
      2. INTERACTIVE 5-CONTOUR PIPELINE TABS
      ------------------------------------------------------------------------ */
@@ -411,6 +525,7 @@
     cardsGrid.querySelectorAll('[data-open-inquiry]').forEach((btn) => {
       btn.addEventListener('click', () => openActionModal('client', btn.dataset.openInquiry, btn.dataset.lawyerId || null));
     });
+    observeLuxuryNodes(cardsGrid.querySelectorAll('.obs-lawyer-card'), hasFilters || showAllUnfiltered);
   }
 
   async function renderLawyers() {
@@ -531,6 +646,16 @@
 
   document.querySelectorAll('[data-hero-dossier]').forEach((btn) => {
     btn.addEventListener('click', () => openDossierModal(btn.dataset.heroDossier));
+  });
+
+  document.querySelectorAll('[data-preset-cat]').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      categorySelect.value = chip.dataset.presetCat || 'all';
+      populateSubcategories();
+      problemInput.value = chip.dataset.presetQ || '';
+      showAllUnfiltered = true;
+      renderLawyers();
+    });
   });
 
   initBackend();
