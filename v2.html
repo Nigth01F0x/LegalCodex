@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#081426">
+  <title>LegalCodex: подбор юристов и адвокатов с проверенной судебной практикой</title>
+  <meta name="description" content="Российская юридическая платформа LegalCodex: ручная проверка дипломов, статуса адвоката и судебных актов (Legal ID) и подбор специалистов по 14 отраслям права (Legal Match).">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="v2.css?v=1.1">
+</head>
+<body>
+
+  <!-- Compact single-line header bleeding seamlessly over y = 0 hero -->
+  <header class="v2-header" id="v2Header">
+    <div class="v2-container v2-header-inner">
+      <a href="#top" class="v2-brand" aria-label="LegalCodex: на главную">
+        <img src="assets/logo.svg" alt="LegalCodex" class="v2-brand-logo">
+        <span class="v2-brand-wordmark">Legal<span>Codex</span></span>
+      </a>
+
+      <nav class="v2-nav" aria-label="Основная навигация">
+        <a href="#match">Подбор юриста</a>
+        <a href="#verification">Проверка квалификации</a>
+        <a href="#practices">Отрасли права</a>
+        <a href="#security">Защита данных</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+
+      <div class="v2-header-tools">
+        <div class="v2-theme-seg v2-desktop-theme" role="radiogroup" aria-label="Тема оформления">
+          <label><input type="radio" name="v2Theme" value="light" data-theme-radio checked>Светлая</label>
+          <label><input type="radio" name="v2Theme" value="dark" data-theme-radio>Тёмная</label>
+        </div>
+        <a href="cabinet.html" class="v2-header-link">Личный кабинет</a>
+        <button type="button" class="v2-burger" id="v2BurgerBtn" aria-label="Открыть меню" aria-expanded="false" aria-controls="v2MobileNav">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="v2-mobile-nav" id="v2MobileNav">
+    <nav class="v2-mobile-nav-links" aria-label="Мобильная навигация">
+      <a href="#match">Подбор юриста</a>
+      <a href="#verification">Проверка квалификации</a>
+      <a href="#practices">Отрасли права</a>
+      <a href="#security">Защита данных</a>
+      <a href="#faq">Вопросы</a>
+      <a href="cabinet.html">Войти в личный кабинет</a>
+    </nav>
+    <div class="v2-mobile-theme-row">
+      <span>Тема оформления</span>
+      <div class="v2-theme-seg" role="radiogroup" aria-label="Тема оформления (мобильная)">
+        <label><input type="radio" name="v2ThemeMobile" value="light" data-theme-radio checked>Светлая</label>
+        <label><input type="radio" name="v2ThemeMobile" value="dark" data-theme-radio>Тёмная</label>
+      </div>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- 1. Bold non-split hero bleeding to y = 0 (<= 25 supporting words, 1 primary CTA, zero KPI footer strip) -->
+    <section class="v2-hero">
+      <div class="v2-container">
+        <div class="v2-hero-head">
+          <h1>Найдите юриста с доказанной судебной практикой</h1>
+          <p class="v2-hero-copy">
+            Проверяем диплом, статус адвоката и реальные судебные акты вручную. Подбираем профильного специалиста в вашем регионе без платной рекламы.
+          </p>
+          <a href="#match" class="v2-btn">Подобрать специалиста</a>
+        </div>
+
+        <div class="v2-hero-stage">
+          <img src="assets/hero-moscow-office.jpg" alt="Архитектурное пространство центрального офиса LegalCodex в Москве">
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Live PostgreSQL 16 Legal Match Workbench & Architectural Ledger -->
+    <section class="v2-section" id="match">
+      <div class="v2-container">
+        <div class="v2-section-intro">
+          <h2>Подберите профильного специалиста под вашу задачу</h2>
+          <p>
+            Выберите отрасль права, регион и удобный формат работы. Алгоритм ранжирует проверенных юристов по открытой формуле от 0 до 100 баллов на основе подтверждённого опыта по аналогичным делам.
+          </p>
+        </div>
+
+        <div class="v2-workbench">
+          <form id="v2MatchForm">
+            <div class="v2-filter-grid">
+              <div class="v2-field">
+                <label for="categorySelect">Отрасль права</label>
+                <select id="categorySelect" class="v2-control">
+                  <option value="all">Все 14 отраслей права России</option>
+                  <optgroup label="Приоритет закрытого пилота">
+                    <option value="family">Семейное право</option>
+                    <option value="civil">Гражданское право</option>
+                  </optgroup>
+                  <optgroup label="Полный каталог отраслей">
+                    <option value="criminal">Уголовное право</option>
+                    <option value="labor">Трудовое право</option>
+                    <option value="tax">Налоговое право</option>
+                    <option value="administrative">Административное и автоправо</option>
+                    <option value="corporate">Корпоративное право и арбитраж</option>
+                    <option value="bankruptcy">Банкротство и финансы</option>
+                    <option value="land">Земельное и строительное право</option>
+                    <option value="ip_it">Интеллектуальная собственность и IT</option>
+                    <option value="migration">Миграционное право</option>
+                    <option value="military">Военное право</option>
+                    <option value="customs">Таможенное право и ВЭД</option>
+                    <option value="social_med">Медицинское и социальное право</option>
+                  </optgroup>
+                </select>
+              </div>
+
+              <div class="v2-field">
+                <label for="subcategorySelect">Уточнённая специализация</label>
+                <select id="subcategorySelect" class="v2-control">
+                  <option value="all">Любая специализация</option>
+                </select>
+              </div>
+
+              <div class="v2-field">
+                <label for="regionSelect">Субъект РФ или город</label>
+                <select id="regionSelect" class="v2-control">
+                  <option value="all">Вся Россия (14 субъектов)</option>
+                  <option value="Москва">Москва</option>
+                  <option value="Московская область">Московская область</option>
+                  <option value="Санкт-Петербург">Санкт-Петербург</option>
+                  <option value="Краснодарский край">Краснодарский край</option>
+                  <option value="Свердловская область">Свердловская область (Екатеринбург)</option>
+                  <option value="Брянская область">Брянская область</option>
+                  <option value="Республика Татарстан">Республика Татарстан (Казань)</option>
+                  <option value="Новосибирская область">Новосибирская область</option>
+                  <option value="Нижегородская область">Нижегородская область</option>
+                  <option value="Ростовская область">Ростовская область</option>
+                  <option value="Самарская область">Самарская область</option>
+                  <option value="Воронежская область">Воронежская область</option>
+                  <option value="Челябинская область">Челябинская область</option>
+                  <option value="Приморский край">Приморский край (Владивосток)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="v2-filter-row-2">
+              <fieldset class="v2-segmented">
+                <span class="v2-field-legend">Формат консультации</span>
+                <div class="v2-segmented-track">
+                  <label><input type="radio" name="v2Format" value="all" checked>Любой</label>
+                  <label><input type="radio" name="v2Format" value="remote">Дистанционно</label>
+                  <label><input type="radio" name="v2Format" value="office">В офисе</label>
+                </div>
+              </fieldset>
+
+              <div class="v2-field">
+                <label for="problemInput">Краткое описание ситуации (необязательно)</label>
+                <input type="text" id="problemInput" class="v2-control" placeholder="Например: раздел квартиры, приобретённой в браке с ипотекой">
+              </div>
+
+              <button type="submit" class="v2-btn">Показать юристов</button>
+            </div>
+
+            <div class="v2-formula-ruler" aria-label="Структура индекса соответствия">
+              <div class="v2-formula-col"><strong>35 баллов</strong>Категория и суть спора</div>
+              <div class="v2-formula-col"><strong>30 баллов</strong>Подтверждённая судебная практика</div>
+              <div class="v2-formula-col"><strong>20 баллов</strong>Диплом и реестр адвокатов</div>
+              <div class="v2-formula-col"><strong>15 баллов</strong>Регион, формат и готовность</div>
+            </div>
+
+            <p class="v2-privacy-note">
+              Минимизация персональных данных: не указывайте в строке поиска ФИО третьих лиц, паспортные реквизиты, точные адреса и данные несовершеннолетних.
+            </p>
+          </form>
+        </div>
+
+        <div class="v2-ledger-bar">
+          <p class="v2-ledger-summary" id="v2LedgerSummary">Загрузка реестра верифицированных специалистов...</p>
+          <button type="button" class="v2-text-action" id="v2ResetBtn" style="display:none;">Сбросить выбранные фильтры</button>
+        </div>
+
+        <div class="v2-ledger" id="v2LawyersList"></div>
+
+        <div class="v2-more-row" id="v2MoreWrap" style="display:none;">
+          <button type="button" class="v2-text-action" id="v2ShowAllBtn">Показать всех верифицированных специалистов</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Asymmetric Editorial Split: 5-Level Legal ID Verification -->
+    <section class="v2-section v2-section-alt" id="verification">
+      <div class="v2-container v2-split">
+        <div class="v2-visual-frame">
+          <img src="assets/hero-legal-codex.jpg" alt="Кодексы, архивные документы и проверка юридической квалификации">
+        </div>
+
+        <div class="v2-split-copy">
+          <h2>Проверяем квалификацию по документам и государственным реестрам</h2>
+          <p>
+            В отличие от рекламных агрегаторов, где опыт записывается со слов исполнителя, в LegalCodex каждый уровень квалификации проходит отдельную ручную верификацию модератором с фиксацией даты и основания решения.
+          </p>
+
+          <dl class="v2-hairline-dl">
+            <div class="v2-dl-row">
+              <dt>Подтверждение личности</dt>
+              <dd>Сверка личности владельца профиля по защищённому каналу. После завершения проверки сканы физически удаляются из закрытого хранилища.</dd>
+            </div>
+            <div class="v2-dl-row">
+              <dt>Высшее образование</dt>
+              <dd>Проверка диплома государственного образца по специальности «Юриспруденция» и сверка реквизитов документа.</dd>
+            </div>
+            <div class="v2-dl-row">
+              <dt>Статус адвоката</dt>
+              <dd>Проверка действующего реестрового номера и членства в адвокатской палате субъекта РФ по открытому реестру Минюста России.</dd>
+            </div>
+            <div class="v2-dl-row">
+              <dt>Юридический стаж</dt>
+              <dd>Подтверждение реального профессионального стажа работы в коллегии адвокатов, юридической фирме или частной практике.</dd>
+            </div>
+            <div class="v2-dl-row">
+              <dt>Судебная практика</dt>
+              <dd>Проверка обезличенных судебных актов, подтверждающих личное участие специалиста в делах заявленной категории без раскрытия тайны доверителей.</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Interactive 14-Branch Explorer (Connected vertical tab rail + live detail pane) -->
+    <section class="v2-section" id="practices">
+      <div class="v2-container">
+        <div class="v2-section-intro">
+          <h2>Работаем со всеми ключевыми отраслями российского права</h2>
+          <p>
+            Выберите направление в каталоге слева, чтобы изучить конкретные категории споров и перейти к проверенным специалистам нужного профиля.
+          </p>
+        </div>
+
+        <div class="v2-explorer">
+          <div class="v2-branch-rail" id="v2BranchRail" role="tablist" aria-label="Каталог отраслей права"></div>
+          <div class="v2-branch-detail" id="v2BranchDetail" role="tabpanel"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Genuine 4-Step Sequence -->
+    <section class="v2-section v2-section-alt" id="process">
+      <div class="v2-container">
+        <div class="v2-section-intro">
+          <h2>Прямой путь от описания спора до консультации без посредников</h2>
+          <p>
+            Платформа исключает навязчивые звонки колл-центров и массовую перепродажу заявок: ваш контакт видит только выбранный вами специалист.
+          </p>
+        </div>
+
+        <ol class="v2-sequence">
+          <li>
+            <h3>Задайте параметры</h3>
+            <p>Укажите отрасль права, субъект РФ и желаемый формат встречи без передачи паспортных данных на сайт.</p>
+          </li>
+          <li>
+            <h3>Сравните по индексу</h3>
+            <p>Изучите специалистов, ранжированных по открытой шкале от 0 до 100 баллов с понятным обоснованием каждого совпадения.</p>
+          </li>
+          <li>
+            <h3>Откройте досье Legal ID</h3>
+            <p>Ознакомьтесь с ВУЗом, стажем, реестровым номером и обезличенными судебными кейсами в карточке юриста.</p>
+          </li>
+          <li>
+            <h3>Свяжитесь напрямую</h3>
+            <p>Отправьте запрос конкретному специалисту с отдельным согласием по 152-ФЗ и договоритесь о консультации.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 6. Full-Bleed Marine Ink Security & Fair-Ranking Stage -->
+    <section class="v2-section v2-section-marine" id="security">
+      <div class="v2-container v2-marine-layout">
+        <div>
+          <div class="v2-section-intro" style="margin-bottom:0;">
+            <h2>Ваши данные защищены в российской юрисдикции</h2>
+            <p>
+              Архитектура LegalCodex спроектирована с соблюдением Федерального закона № 152-ФЗ, двухфакторной аутентификацией и неизменяемым журналом аудита в базе данных.
+            </p>
+          </div>
+
+          <div class="v2-marine-principles">
+            <div class="v2-marine-item">
+              <h3>Локализация и закрытый контур хранения</h3>
+              <p>База данных и хранилище проверочных документов изолированы от публичного веб-доступа, защищены шифрованием и контролем активных сессий.</p>
+            </div>
+            <div class="v2-marine-item">
+              <h3>Независимость верификации от коммерции</h3>
+              <p>Ни один тариф или подписка не позволяют купить статус проверенного специалиста либо поднять анкету выше более опытного коллеги.</p>
+            </div>
+            <div class="v2-marine-item">
+              <h3>Честные формулировки без ложных обещаний</h3>
+              <p>На платформе запрещены заявления о стопроцентной гарантии выигрыша судебного дела: оценка строится строго на подтверждённом опыте.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="v2-marine-photo">
+          <img src="assets/hero-lawyers-team.jpg" alt="Команда проверенных юристов и адвокатов платформы LegalCodex">
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Focused Lawyer Pilot Invitation -->
+    <section class="v2-section" id="for-lawyers">
+      <div class="v2-container">
+        <div class="v2-pilot-box">
+          <div>
+            <h2>Практикующим юристам и адвокатам: получите верифицированный Legal ID</h2>
+            <p class="v2-prose">
+              Оформите структурированное досье подтверждённой судебной практики и получайте прямые обращения доверителей по вашей специализации.
+            </p>
+            <ul class="v2-pilot-list">
+              <li>Бесплатная ручная верификация документов в рамках закрытого пилота.</li>
+              <li>Управление публичностью телефона, почты и индексацией персональной страницы в поисковиках.</li>
+              <li>Отсутствие аукциона ставок и конкуренции с рекламными объявлениями посредников.</li>
+            </ul>
+          </div>
+          <div>
+            <button type="button" class="v2-btn" data-open-pilot="lawyer">Подать заявку в пилот</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Clean Hairline FAQ -->
+    <section class="v2-section v2-section-alt" id="faq">
+      <div class="v2-container">
+        <div class="v2-section-intro">
+          <h2>Ответы на ключевые вопросы о платформе</h2>
+        </div>
+
+        <div class="v2-faq">
+          <details open>
+            <summary>
+              <span>Чем проверка Legal ID отличается от обычных каталогов юристов?</span>
+              <span class="v2-faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <p class="v2-faq-answer">
+              В традиционных каталогах верхние позиции часто продаются по рекламной модели, а стаж указывается без документальной сверки. В LegalCodex личность, диплом, статус адвоката и судебные акты проверяются раздельно, а история решений модератора защищена от изменений на уровне базы данных.
+            </p>
+          </details>
+
+          <details>
+            <summary>
+              <span>Сколько стоит подбор специалиста на этапе пилота?</span>
+              <span class="v2-faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <p class="v2-faq-answer">
+              На этапе закрытого пилота поиск специалистов для клиентов и верификация профиля Legal ID для юристов полностью бесплатны.
+            </p>
+          </details>
+
+          <details>
+            <summary>
+              <span>Кому передаются мои контакты после отправки обращения?</span>
+              <span class="v2-faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <p class="v2-faq-answer">
+              Контактные данные передаются исключительно тому специалисту, которого вы выбрали самостоятельно, и только после отметки отдельного согласия в соответствии с требованиями 152-ФЗ.
+            </p>
+          </details>
+
+          <details>
+            <summary>
+              <span>Доступна ли работа с юристами из других регионов России?</span>
+              <span class="v2-faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <p class="v2-faq-answer">
+              Да. В окне подбора представлены специалисты из 14 субъектов РФ, многие из которых ведут дистанционные консультации, готовят процессуальные документы и представляют интересы по всей России.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. Architectural Footer -->
+  <footer class="v2-footer">
+    <div class="v2-container">
+      <div class="v2-footer-grid">
+        <div>
+          <a href="#top" class="v2-brand">
+            <img src="assets/logo.svg" alt="LegalCodex" class="v2-brand-logo">
+            <span class="v2-brand-wordmark">Legal<span>Codex</span></span>
+          </a>
+          <p class="v2-footer-desc">
+            Цифровая юридическая платформа Российской Федерации: независимая верификация квалификации Legal ID и прозрачный подбор специалистов Legal Match.
+          </p>
+        </div>
+
+        <div class="v2-footer-col">
+          <h3>Разделы</h3>
+          <ul>
+            <li><a href="#match">Подбор специалиста</a></li>
+            <li><a href="#verification">Проверка Legal ID</a></li>
+            <li><a href="#practices">Каталог 14 отраслей</a></li>
+            <li><a href="#process">Порядок работы</a></li>
+          </ul>
+        </div>
+
+        <div class="v2-footer-col">
+          <h3>Кабинеты и версии</h3>
+          <ul>
+            <li><a href="cabinet.html">Вход и регистрация</a></li>
+            <li><a href="#security">Защита данных (152-ФЗ)</a></li>
+            <li><a href="#faq">Частые вопросы</a></li>
+            <li><a href="index.html">Открыть классическую версию</a></li>
+          </ul>
+        </div>
+
+        <div class="v2-footer-col">
+          <h3>Контакты</h3>
+          <ul>
+            <li>г. Москва, Пресненская наб., д. 12</li>
+            <li>Пн-Пт: с 09:00 до 19:00 (МСК)</li>
+            <li><a href="mailto:info@legalcodex.ru">info@legalcodex.ru</a></li>
+            <li>ООО «LEGALCODEX», Россия</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="v2-footer-bottom">
+        <div>© 2026 ООО «LEGALCODEX». Все права защищены.</div>
+        <div>
+          Проверка LegalCodex является независимой сверкой достоверности представленных документов и не заменяет государственные реестры, лицензирование или аттестацию. Платформа не даёт гарантий исхода судебного разбирательства.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Client Inquiry / Pilot Application Modal -->
+  <div class="v2-modal-backdrop" id="v2ActionModal" aria-hidden="true">
+    <div class="v2-modal" role="dialog" aria-modal="true" aria-labelledby="v2ActionTitle">
+      <button type="button" class="v2-modal-close" id="v2CloseActionBtn" aria-label="Закрыть">&times;</button>
+      <h3 id="v2ActionTitle">Обращение к специалисту</h3>
+      <p class="v2-modal-sub" id="v2ActionSub">Укажите контакт для прямой связи с выбранным юристом.</p>
+
+      <form class="v2-modal-form" id="v2ActionForm">
+        <input type="hidden" id="v2ModalMode" value="client">
+        <div class="v2-field">
+          <label for="v2InputName">Ваше имя</label>
+          <input type="text" id="v2InputName" class="v2-control" required placeholder="Александр Петров">
+        </div>
+        <div class="v2-field">
+          <label for="v2InputContact">Телефон или электронная почта</label>
+          <input type="text" id="v2InputContact" class="v2-control" required placeholder="+7 (999) 000-00-00 или адрес почты">
+        </div>
+        <div class="v2-field">
+          <label for="v2InputNote" id="v2NoteLabel">Краткое описание ситуации (без паспортных данных)</label>
+          <textarea id="v2InputNote" class="v2-control v2-textarea" rows="3" placeholder="Опишите суть вопроса в одном или двух предложениях"></textarea>
+        </div>
+
+        <label class="v2-check-row">
+          <input type="checkbox" required>
+          <span>Даю отдельное согласие на обработку персональных данных в соответствии с Федеральным законом № 152-ФЗ.</span>
+        </label>
+        <label class="v2-check-row">
+          <input type="checkbox" required>
+          <span id="v2SecondConsent">Принимаю Пользовательское соглашение и даю согласие на передачу обращения выбранному юристу.</span>
+        </label>
+
+        <button type="submit" class="v2-btn" id="v2ActionSubmitBtn">Отправить обращение</button>
+      </form>
+
+      <div class="v2-success-box" id="v2ActionSuccess"></div>
+    </div>
+  </div>
+
+  <!-- Public Legal ID Dossier Modal -->
+  <div class="v2-modal-backdrop" id="v2DossierModal" aria-hidden="true">
+    <div class="v2-modal v2-modal-wide" role="dialog" aria-modal="true" aria-labelledby="v2DossierTitle">
+      <button type="button" class="v2-modal-close" id="v2CloseDossierBtn" aria-label="Закрыть">&times;</button>
+      <div id="v2DossierBody"></div>
+    </div>
+  </div>
+
+  <script src="v2.js?v=1.1"></script>
+</body>
+</html>
